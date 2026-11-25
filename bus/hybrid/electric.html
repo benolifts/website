@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<HTML><HEAD><title>Electric buses in London | Beno bus guides</title> 
+<meta name="keywords" content="bus photo" /> 
+<meta name="description" content="My photos of buses" /> 
+<meta name="Author" content="BENO" /> 
+<META NAME="robots" CONTENT="index, follow" /> 
+<META NAME="rating" CONTENT="general" /> 
+<link rel="stylesheet" href="https://beno.uk/main.css" type="text/css" />
+<style>
+
+div.qwerty{
+border:1px solid black;margin-left: 8px;margin-bottom: 4px;background: #FFFFFF;width:250px;font-size:12px;
+}
+div.qwertybig{
+border:1px solid black;margin-left: 8px;margin-bottom: 4px;background: #FFFFFF;width:480px;font-size:12px;
+}
+
+</style>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyClNI3OQRERhdUJB9VogiWQoNSE0bknw9Y&sensor=false" ></script>
+<script type="text/javascript">
+
+  ;
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'https://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+})();
+
+pathsload = 0;pathsloaderx = new Array();pathsloadery = new Array();requests = 0;sdlfhsdjlfdjlg = 0;mrdebugmode = false;  // if you want to change the start up function at a later date, you still need to set these 4 vars ate the very start
+
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// THE STARTUP FUNCTION - this makes a first request from the url inputs
+////////////////////////////////////////////////////////
+function newdiv(){
+divnumber++
+var btnaabbaabb=document.createElement("div")
+btnaabbaabb.setAttribute('id', ('div' + divnumber))
+var btnaabbaabbt=document.createTextNode('LOADING...')
+btnaabbaabb.appendChild(btnaabbaabbt)
+document.getElementById("middlediv").appendChild(btnaabbaabb)
+}
+function checkEnter(event)
+{
+    if (event.keyCode == 13) 
+   {
+       setTimeout('newdiv();golookup(document.getElementById("fghjghjfhgk").value,("div" + divnumber));document.getElementById("fghjghjfhgk").value = ""',32)
+       return false;
+    }
+}
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// MAKE REQUEST             to make a request at any time just use this code - golookup(numberplate,output_div)
+////////////////////////////////////////////////////////
+function golookup(lookuptext,divydiva){
+if (sdlfhsdjlfdjlg == 0){ // is not alread in a request
+sdlfhsdjlfdjlg = 1 // stop new requests
+document.getElementById(divydiva).innerHTML = 'LOADING...'
+divydiv = divydiva // set var of div to output
+lookuptextqqqqqq = lookuptext.replace(" ", "") // remove spaces from reg
+lookuptextqqqa = lookuptextqqqqqq.replace("%20", "") // remove url spaces from reg
+lookuptextqqq = lookuptextqqqa.toUpperCase() // to upper case
+window["mrdiv" + divydiv] = lookuptextqqq // remember the reg for a dive (to update data later on)
+innumplate = lookuptextqqq.split(",") // array of commar separated number plates
+qq = 1 // temp var will go to 0 if number plate is not valid
+q = 0
+while (q < innumplate.length){ // while loop test number plates
+if (((innumplate[q].length) > 7) || !(/^\w+$/i.test(innumplate[q]))){ // test that all number plates are valid
+qq = 0
+}
+q++
+}
+if (qq == 1){
+golookupa() // continue if valid
+}else{
+alert("Invalid numberplate")
+sdlfhsdjlfdjlg = 0
+}}else{
+alert("one request at a time")
+}}
+function golookupa(){ // THIS FUNCTION SENDS THE REQUEST
+    lookupinput = ("https://beno.uk/lookup/buslookup.php" + "?" + lookuptextqqq)
+    requests++
+    xmlHttp = null
+    xmlHttp = new XMLHttpRequest()
+    xmlHttp.onreadystatechange = aaProcessRequest
+//	xmlHttp.setRequestHeader('Cache-Control', 'no-cache')
+    xmlHttp.open( "POST", lookupinput, true )
+    xmlHttp.send( null )
+}
+function aaProcessRequest(){ // THIS FUNCTION IS THE RESPONSE FROM THE REQUEST
+if ((xmlHttp.readyState==4) && (xmlHttp.status==200)){
+if (sdlfhsdjlfdjlg == 1){
+sdlfhsdjlfdjlg = 2
+lookupoutput = xmlHttp.responseText
+if (lookupoutput == "Not found"){
+alert("FAIL")
+}else{
+displayinfomoomoo()
+}}}else{
+/////////////////////////
+/*
+if (sdlfhsdjlfdjlg == 1){  /////////// temp test to be deleted INPORTANT
+sdlfhsdjlfdjlg = 2
+lookupoutput = '[4,"1.0",1366232256654]\n[1,"Dalston Junction","50595","STBC","G",51.546203,-0.073304,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233578000]\n[1,"Essex Road / Marquess Road","75426","STBR","CG",51.545583,-0.087652,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366234036000]\n[1,"Royal Oak Road","52658","STBC","Z",51.546109,-0.061611,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233405000]\n[1,"Sadler\'s Wells Theatre","54519","STBC","UB",51.529202,-0.106144,"38","Hackney Central","Mare Street","LT61BHT",1366302774000]\n[1,"Mount Pleasant","71624","STBC","CF",51.524023,-0.111217,"38","Hackney Central","Mare Street","LT61BHT",1366302593000]'
+displayinfomoomoo()
+}
+*/
+/////////////////////////
+}}
+
+function displayinfomoomoo(){
+if (mrdebugmode){
+document.getElementById(divydiv).innerHTML = lookupoutput
+alert("debug mode")
+}
+var showItIt = lookupoutput.split("\n")
+var stupidvar = eval(showItIt[0])
+var tickytimey = timelookup(stupidvar[2])
+var showIt = new Array()
+zz = 1
+while (zz < showItIt.length){
+showIt[zz - 1] = eval(showItIt[zz])
+zz++
+}
+showIt.sort(function(a, b) {
+    var x = a[11];
+    var y = b[11];
+    return x - y;
+});
+bigcode = ""
+qw = 0
+anybusfoundyay = false
+pathsload = 0
+pathsloaderx = []
+while (qw < innumplate.length){ // while loop test number plates
+////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////// THIS IS WHERE THE TEXET IS ADDED
+////////////////////////////////////////////////////////////////////////////////
+
+// start text
+bigcode += ("<div ><div style=\"font-size:20px;padding:2px;\">" + innumplate[qw] + "</div><table><tr><td style=\"vertical-align:middle;\"><div style=\"font-size:16px;\">")
+
+
+
+
+busfoundyay = false
+window["eawsdfbhfghfdfhfsdfgdui" + qw] = busfoundyay 
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// bus first location text (if found)
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + innumplate[qw] + "\">" + innumplate[qw] + "</a> is currently at <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a>, and is on route <a target=\"_blank\" href=\"https://en.wikipedia.org/wiki/London_Buses_route_" + showIt[jj][7] + "\">" + showIt[jj][7] + "</a>, and is heading towards " + showIt[jj][8] + " / " + showIt[jj][9] + ".</div><div style=\"font-size:10px;padding:4px;\">Here are the live estimated times that it will reach the following stops..... ")
+busfoundyay = true
+anybusfoundyay = true
+window["uuuu1" + qw] = showIt[jj][1]
+window["uuuu2" + qw] = showIt[jj][2]
+window["uuuu3" + qw] = showIt[jj][3]
+window["uuuu4" + qw] = showIt[jj][4]
+window["uuuu5" + qw] = showIt[jj][5]
+window["uuuu6" + qw] = showIt[jj][6]
+window["uuuu7" + qw] = showIt[jj][7]
+window["uuuu8" + qw] = showIt[jj][8]
+window["uuuu9" + qw] = showIt[jj][9]
+
+
+
+window["eawsdfbhfghfdfhfsdfgdui" + qw] = busfoundyay
+jj = 3000000
+}
+jj++
+}
+
+if (busfoundyay){
+pathsload++
+pathsloadaa = 0
+pathsloaderx[pathsload - 1] = new Array()
+pathsloadery[pathsload - 1] = new Array()
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// time table text (if found)
+if (showIt[jj][4] == null){/////////////////////// THERE IS NOW 2 TEXTS DEPENDING ON WHETHER STOP IS NULL
+bigcode += (timelookup(showIt[jj][11]) + " - <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a><br />")
+}else{
+bigcode += (timelookup(showIt[jj][11]) + " - <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + " (stop " + showIt[jj][4] + ")</a><br />")
+}
+pathsloaderx[pathsload - 1][pathsloadaa] = showIt[jj][5]
+pathsloadery[pathsload - 1][pathsloadaa] = showIt[jj][6]
+pathsloadaa++
+}
+jj++
+}
+// end text (if found)
+bigcode += "</div></td></tr></table></div>"
+
+}else{
+// text if not found
+
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + innumplate[qw] + "\">" + innumplate[qw] + "</a> is currently not in service.</div></td></tr></table></div><hr />")
+}
+qw++
+}
+
+if (anybusfoundyay){
+bigcode += ("<div style=\"margin-top:16px;margin-bottom:16px;margin-left:auto;margin-right:auto;width:90%;height:480px;padding:8px;background-color: #dddddd;border: 1px solid #999999;-moz-border-radius: 19px;-webkit-border-radius: 19px;border-radius: 19px;-moz-box-shadow: 0px 0px 9px #000000;-webkit-box-shadow: 0px 0px 9px #000000;box-shadow: 0px 0px 9px #000000;background-image: -moz-linear-gradient(top, #ffffff, #dddddd);background-image: -ms-linear-gradient(top, #ffffff, #dddddd);background-image: -o-linear-gradient(top, #ffffff, #dddddd);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#dddddd));background-image: -webkit-linear-gradient(top, #ffffff, #dddddd);background-image: linear-gradient(top, #ffffff, #dddddd);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;\"><div id = \"goog" + divydiv + "\" style=\"width:100%;height:100%;\"></div></div>")
+}
+
+
+
+bigcode += ("<div style=\"font-size:10px\">lookup requested at " + tickytimey + " <a href=\"javascript:void(0)\" onclick=\'document.getElementById(\"" + divydiv + "\").innerHTML = \"LOADING...\";golookup(eval(\"mrdiv\" + \"" + divydiv + "\"),\"" + divydiv + "\")\'>CLICK HERE TO REFRESH</a>. Data provided by Transport for London.</div>")
+document.getElementById(divydiv).innerHTML = bigcode
+
+
+
+
+if (anybusfoundyay){
+var mapProp = {
+center: new google.maps.LatLng(51.508742,-0.120850),    zoom:10,    mapTypeId: google.maps.MapTypeId.ROADMAP
+}
+var map = new google.maps.Map(document.getElementById("goog" + divydiv),mapProp);
+var info_window = new google.maps.InfoWindow({
+content: ' '
+});
+wq = 0
+foundabus = 0
+while (wq < innumplate.length){
+if (eval("eawsdfbhfghfdfhfsdfgdui" + wq)){
+if (foundabus == 0){
+lat_min = eval("uuuu5" + wq)
+lat_max = eval("uuuu5" + wq)
+lng_min = eval("uuuu6" + wq)
+lng_max = eval("uuuu6" + wq)
+}else{
+if (eval("uuuu5" + wq) < lat_min){
+lat_min = eval("uuuu5" + wq)
+}
+if (eval("uuuu5" + wq) > lat_max){
+lat_max = eval("uuuu5" + wq)
+}
+if (eval("uuuu6" + wq) < lng_min){
+lng_min = eval("uuuu6" + wq)
+}
+if (eval("uuuu6" + wq) > lng_max){
+lng_max = eval("uuuu6" + wq)
+}}
+foundabus++
+var qweuqwi = Math.floor(Math.random()*1000000)
+window["marker" + qweuqwi]=new google.maps.Marker({
+position: new google.maps.LatLng(eval("uuuu5" + wq),eval("uuuu6" + wq)),
+});
+window["marker" + qweuqwi].setMap(map)
+window["marker" + qweuqwi].note = (innumplate[wq] + " is currently at " + eval("uuuu1" + wq) + ".<br />It's on the " + eval("uuuu7" + wq) + " to " + eval("uuuu8" + wq) + " / " + eval("uuuu9" + wq) + ".")
+google.maps.event.addListener(eval("marker" + qweuqwi), 'click', function() {
+info_window.content = this.note
+info_window.open(this.getMap(), this);
+})}
+wq++
+}
+anooqqq1 = 0
+while (anooqqq1 < pathsloaderx.length){
+flightPlanCoordinates = new Array()
+anooqqq2 = 0
+while (anooqqq2 < pathsloaderx[anooqqq1].length){
+flightPlanCoordinates[anooqqq2] = new google.maps.LatLng(pathsloaderx[anooqqq1][anooqqq2],pathsloadery[anooqqq1][anooqqq2])
+anooqqq2++
+}
+flightPath = new google.maps.Polyline({
+    path: flightPlanCoordinates,
+    geodesic: true,
+    strokeColor: '#0000DD',
+    strokeOpacity: 1.0,
+    strokeWeight: 2
+  });
+flightPath.setMap(map);
+anooqqq1++
+}
+if (foundabus > 1){
+map.fitBounds(new google.maps.LatLngBounds(
+  new google.maps.LatLng(lat_min, lng_min),
+  new google.maps.LatLng(lat_max, lng_max)
+))
+}else if (foundabus == 1){
+map.setCenter(new google.maps.LatLng(lat_max, lng_max));
+map.setZoom(14);
+}}
+
+
+
+
+
+
+
+
+sdlfhsdjlfdjlg = 0
+}
+function timelookup(unix_timestamp){
+var date = new Date(unix_timestamp);
+var hours = date.getHours();
+var minutes = date.getMinutes();
+if (minutes < 10){
+var formattedTime = (hours + ':0' + minutes);
+}else{
+var formattedTime = (hours + ':' + minutes);
+}
+return(formattedTime)
+}
+</script>
+</head>
+<BODY>
+<div class="left"><iframe src="https://beno.uk/side.html"></iframe></div><div class="main">
+	
+<h1>Electric buses in London</h1>
+<h3>Welcome to my guide to electric buses in London.</h3>
+<h4>Transport for London is currently trialing loads of different types of electric buses because the air quality in London has got very bad recently.  The aim is for all buses entering Zone 1 to be electric.  TFL has previously trialed <a HREF="index.html">hybrid buses</a> to trail out the technoligy and ultimatly deciding which buses to order on mass (the winners were Volvo i-shit and Enviro 400 H BAE), now TFL is doing the same thing with electric buses (and BYD Electric is looking likly to be the winner).  TFL are pushing ahead with electric bus orders to reduce pollution levels, but I personally don't think they are acting fast enough.</h4>
+<h4>At the 2017 bus expo at the NEC in Birmingham, bus operators were talking about how getting the electric supply to the bus depots is just as expensive at the buses themselvs.</h4>
+<h4>The technoligy being developped is not the buses themselves, but the batteries needed.  BYD from china are outperforming pretty much every other company with both the batteries and there buses.</h4>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>Citaro Hydrogen <i>(2004)</i></h2>
+<h4>Before battery electric buses starting being trialled, hydrogen-electric buses have been tested.  The first hydrogen buses were Mercedes-Benz Citaros and entered service in 2004.  These only lasted a couple of years before being withdrawn (The reason why is unknown).  They ran on route RV1, which today is again running hydrogen buses. Sadly, I never went on one of these. (one of them is currently stored at Acton depot museum).</h4>
+<h4>The concept of a hydrogen-electric bus is simply an electric bus using hydrogen as the power sorce.  Effectivly hydrogen is being used as a battery.  The hydrogen is produced in a factory using electrolysis (splitting water using electricity).  The hydrogen is delivered to the bus depot where it is put into the buses.  The buses burn the hydrogen back into water to produce elctricity.  This removes emmisions from London's streets (which is the main priority) but it does not help with climate change overall.  Hydrogen is very inefficent as the amount of electricity used to produce the hydrogen is much greater than the amount of electricity the bus generates from burning it.</h4>
+<div class="qwerty">Date: 2004 (withdrawn: 2007?)<br />Max Speed: ???<br />Max Acceleration: ???<br />System: ???<br />Number in service: none (was ???)</div>
+<IMG alt="" hspace=0 src="1.jpg" /><br />
+<hr />
+<h4>Here are some rare pictures of this bus taken by citytransportinfo (public domain)</h4>
+<IMG alt="" hspace=0 src="130.jpg" /><br />
+<IMG alt="" hspace=0 src="131.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>Wrightbus Hydrogen (WSH) <i>(2010)</i></h2>
+<h4>Hydrogen buses returned in 2010 when TFL. They make a very strange sound (the sound consists of an electric motor plus the sound of the hydrogen generator makes a very unusal sound.). These run on route RV1 which goes along the south bank of the Thames and goes across Tower Bridge (the same route as the original hydrogen-electric buses).</h4>
+<h4>In 2013, 3 more buses were brought, making a total of 8 buses. The 3 new buses have series 1 styling to match the other buses rather than using Wrightbuses (then) current series 2 styling (which I am disapointed about).</h4>
+<h4>UPDATE: In 2019 TFL removed the RV1 route and these buses have been moved to the 444 route along the north cirular which is a very fast road and is completly inapropriate for these buses.</h4>
+<div class="qwerty">Date: late 2010 and 2013<br />Max Speed: 30mph<br />Max Acceleration: 2 mph/second<br />System: CHIC<br />Number in service: 8</div>
+<IMG alt="" hspace=0 src="27.jpg" /><br />
+<IMG alt="" hspace=0 src="28.jpg" /><br />
+<IMG alt="" hspace=0 src="29.jpg" /><br />
+<IMG alt="" hspace=0 src="30.jpg" /><br />
+<IMG alt="" hspace=0 src="31.jpg" /><br />
+<IMG alt="" hspace=0 src="136.jpg" /><br />
+<IMG alt="" hspace=0 src="32.jpg" /><br />
+<IMG alt="" hspace=0 src="33.jpg" /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/1GlNONGgLCg?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>BYD Electric bus prototypes <i>(2013)</i></h2>
+<h4>In 2013 Transport for London started the electric bus trials. These were the first fully electric buses in London.</h4>
+<h4>The BYD (Build Your Dreams) bus from China was the first electic bus to enter service in London.  There were 2 BYD buses in London which ran on route 507 from Victoria to Waterloo.  These 2 buses were totally awesome and make a great sound.  These ran for a trial for 1 year and the trial was very sucsessfull. After the trial they were replaced with prototype BYDs with Enviro 200 bodies (I will come to this later)</h4>
+<div class="qwerty">Date: late 2013<br />Max Speed: 30mph<br />Max Acceleration: 3 mph/second<br />System: BYD Electric<br />Number in service: none (was 2)</div>
+<IMG alt="" hspace=0 src="50.jpg" /><br />
+<IMG alt="" hspace=0 src="51.jpg" /><br />
+<IMG alt="" hspace=0 src="52.jpg" /><br />
+<IMG alt="" hspace=0 src="53.jpg" /><br />
+<IMG alt="" hspace=0 src="54.jpg" /><br />
+<IMG alt="" hspace=0 src="55.jpg" /><br />
+<IMG alt="" hspace=0 src="56.jpg" /><br />
+<iframe width="480" height="360" src="//www.youtube.com/embed/zFVau-8HFPE?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>Optare Metrocity Electric <i>(2014)</i></h2>
+<h4>Optare's new fully electric buses as part of the electric bus trial. These run in south London. The Optare MetroCity is Optare's new design of bus (and is similar to the Optare Versa). These buses look very nice and have a good interior.  The performance of these buses is fairly ok.  They accelerate well but very quickly loose power.  Their top speed is 30 mph.  There are 9 of these buses, plus an adition 10th bus brought in 2015, but not many seem to be in service at once.</h4>
+<div class="qwerty">Date: 2014<br />Max Speed: 30mph<br />Max Acceleration: 2.5 mph/second<br />System: Optare Electric<br />Number in service: 9</div>
+<IMG alt="" hspace=0 src="76.jpg" /><br />
+<IMG alt="" hspace=0 src="77.jpg" /><br />
+<IMG alt="" hspace=0 src="78.jpg" /><br />
+<IMG alt="" hspace=0 src="79.jpg" /><br />
+<IMG alt="" hspace=0 src="85.jpg" /><br />
+<IMG alt="" hspace=0 src="86.jpg" /><br />
+<iframe width="640" height="360" src="https://www.youtube.com/embed/UyU9Ok7RMac?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="op" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LK64DWG,LK64DWJ,LK15FKB,LK15FKD,LK15FKE,LK15FKF,LK15FKG,LK15FKH,LK15FKJ,YJ65EOV','op')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>Irizar electric bus <i>(2015)</i></h2>
+<h4>This is the third type of bus brought in for the bus trials.  These buses are good all rounders.</h4>
+<h4>All 3 types of electric bus sound great and run very well, and have very similar performance (acceleration and speed).  The BYD is the most quirky with the best motor sound, the Optare is most well known and runs well, the Irizar is an all rounder but has poor battery performance.  At this point it was looking very close for which bus would win.</h4>
+<h4>I might be imagining it but the Irizars don't seem to be in service as often as the others.  I had a very interesting conversation with a guy from BYD at the 2017 bus expo at the NEC in Birmingham.  He was saying that the Irizar would never be a major condender as its battery technology was miles behind the others. <a href="https://www.youtube.com/watch?v=ptQOXI6DvoM">We recorded this conversation</a>.</h4>
+<h4>These buses originally ran on the 507/508 routes in the center of London but were then moved to the 108 route which runs through the Blackwall Tunnel.</h4>
+<div class="qwerty">Date: 2014<br />Max Speed: 35mph<br />Max Acceleration: 2.5 mph/second<br />System: Irizar Electric<br />Number in service: 2</div>
+<IMG alt="" hspace=0 src="87.jpg" /><br />
+<IMG alt="" hspace=0 src="88.jpg" /><br />
+<IMG alt="" hspace=0 src="89.jpg" /><br />
+<iframe width="640" height="360" src="https://www.youtube.com/embed/9d_PnmEtlX4?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+
+<iframe width="640" height="360" src="https://www.youtube.com/embed/xTG2eKnsExs?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+
+
+<br /><div id="d89" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('YP15NLM,YP15NLN','d89')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+<h2>BYD Double Deck <i>(2016)</i></h2>
+<h4>These are the world's first Battery electric double deck buses.  These buses are awesome.  To my amazement, these buses have really good acceleration, in fact, these are the fastest buses in the whole of London.  They pull away ar 4.5 mph/sec and take just 9.5 seconds to reach 30 mph.  It is amazing how a large double deck bus, that isn't the slightest bit slow, can be entirely battery powered, and these run on the 98 route which is a long major route.  This really shows the future of buses.  China is normally thought of as low quality manufacturing who produce rip offs of other companies products, it is amazing that chinese companies are now inovating new products and achieving things that other companies havn't been able to.  The only thing that is disappointing is that they don't look that great compared to the styling of other manufacturers.</h4>
+<div class="qwerty">Date: 2016<br />Max Speed: 45mph<br />Max Acceleration: 4.5 mph/second<br />System: BYD Electric<br />Number in service: 5</div>
+<IMG alt="" hspace=0 src="107.jpg" /><br />
+<IMG alt="" hspace=0 src="108.jpg" /><br />
+<IMG alt="" hspace=0 src="95.jpg" /><br />
+<IMG alt="" hspace=0 src="96.jpg" /><br />
+<iframe width="640" height="360" src="https://www.youtube.com/embed/1unhopqGlvY?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="eee2" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LJ16EZM,LJ16EZN,LJ16EZO,LJ16EZP,LJ16EZR','eee2')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+<h2>BYD Enviro 200 <i>(2016)</i></h2>
+<h4>The new electric Enviro 200s using BYD's (not to be confused with BAE) electric system.  These buses run very well, they run and sound exactly the same as the original BYD electric buses.</h4>
+<h4>These are the second prototypes of BYD electrics which started permantly running on the 507/508 routes after the trial of the original BYDs ended.</h4>
+<h4>Having BYDs with Enviro bodies is a very good combination and works very well.</h4>
+<div class="qwerty">Date: 2016<br />Max Speed: 30mph<br />Max Acceleration: 2.5 mph/second<br />System: BYD Electric<br />Number in service: 10</div>
+<IMG alt="" hspace=0 src="97.jpg" /><br />
+<IMG alt="" hspace=0 src="98.jpg" /><br />
+<IMG alt="" hspace=0 src="99.jpg" /><br />
+<IMG alt="" hspace=0 src="100.jpg" /><br />
+<IMG alt="" hspace=0 src="101.jpg" /><br />
+<iframe width="640" height="360" src="https://www.youtube.com/embed/u0BsK_1JrYQ?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><hr />
+<h3>The production buses <i>(2017 - 2019)</i></h3>
+<h4>These buses left their prototype stage and entered production in 2017 (This is the first type of electric bus to go into full production).  Their first route is the 360, and these buses are going to replace every single deck bus route that enters zone 1.  These buses are very simular to the prototypes, but are missing some of the futuristic info screens and styling.  It is quite typical for prototypes to go full on futuristic, but many features are left out in production due to cost.  BYD are doing very well in the electric bus trials so far.</h4>
+<div class="qwerty">Date: 2017<br />Max Speed: 30mph<br />Max Acceleration: 2.5 mph/second<br />System: BYD Electric<br />Number in service: loads coming soon</div>
+<IMG alt="" hspace=0 src="110.jpg" /><br />
+<IMG alt="" hspace=0 src="111.jpg" /><br />
+<br /><hr />
+<h3>Updated design <i>(2020 - present)</i></h3>
+<IMG alt="" hspace=0 src="151.jpg" /><br />
+<IMG alt="" hspace=0 src="152.jpg" /><br />
+<IMG alt="" hspace=0 src="153.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+<h2>Enviro 400 VE Inductive Charging <i>(2016)</i></h2>
+<h4>This is a range extended electric bus.  This uses the BAE hybrid system but has larger batterys.  The batterys are charged at the ends of the bus route using inductive charging, which allows the bus to run without the engine for a while.  The bus charges through an electromagnetic field, which is effectivly a split transformer.  There is a charging section in the floor of the bus station, which acts as half of a transformer, the other half is in the bus.  The bus charges wirelessly, this is far more partical but is not very efficent because of the gap that the electromagnetic field has to cross.</h4>
+<h4>In practise the system doesn't work that well.  The hybrid system itself works perfectly as it is the BAE system (the best of all the hybrid systems).  But for an electric bus it fails because it takes too long to charge, buses are regularly driven off with very little charge and go a very short distance before the engine has to start generating.  These buses run on the 69 route from Walthamstow to Canning town.</h4>
+<h4>On the side of the bus it says it runs mainly in electric mode.  This isn't true, it mainly runs in diesel generator mode.  Also the promotional infomation says they are the worlds first electric double decks which isn't true as they were just beaten by BYD.</h4>
+<div class="qwerty">Date: 2016<br />Max Speed: 60mph<br />Max Acceleration: 4 mph/second<br />System: BAE with large batterys and inductive charging<br />Number in service: </div>
+<IMG alt="" hspace=0 src="102.jpg" /><br />
+<IMG alt="" hspace=0 src="103.jpg" /><br />
+<IMG alt="" hspace=0 src="104.jpg" /><br />
+<IMG alt="" hspace=0 src="109.jpg" /><br />
+<iframe width="640" height="360" src="https://www.youtube.com/embed/VU9Y6VSt7HQ?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+<h2>Wrightbus StreetAir <i>(2017)</i></h2>
+<h4>This is a prototype wrightbus that is being trialled on route 360.  The major manufacturers usually seen in the UK are being left behind when it comes to electric buses.</h4>
+<h4>This bus has the same motors as the Boris buses.  This bus did not run for very long, it's batteries did not perform as well as it's rivals.  This is disapointing for a major manufacture in these very competitive trials.</h4>
+<div class="qwerty">Date: 2017<br />Max Speed: 35mph<br />Max Acceleration: 2.5 mph/second<br />System: Seimens<br />Number in service: 1</div>
+<IMG alt="" hspace=0 src="112.jpg" /><br />
+<IMG alt="" hspace=0 src="113.jpg" /><br />
+<IMG alt="" hspace=0 src="114.jpg" /><br />
+<iframe width="640" height="360" src="https://www.youtube.com/embed/_aBI7o04kQg?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+<h2>BYD electric production bus prototype <i>(2017)</i></h2>
+<h4>This is production version of the BYD with BYD's own bodywork. This is effectivly a final prototype of a production version of the BYD single deck but with BYD's own bodywork.  Zero orders were taken of this bus, with all bus operators going for the Enviro 200 version.</h4>
+<div class="qwerty">Date: 2017<br />Max Speed: 30mph<br />Max Acceleration: 2.5 mph/second<br />System: BYD Electric<br />Number in service: 1</div>
+<IMG alt="" hspace=0 src="115.jpg" /><br />
+<br /><div id="qqee" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('lj16ezs','qqee')">CLICK HERE FOR THE CURRENT LOCATION OF THIS BUS</a></div>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+<h2>Optare MetroDecker prototype <i>(2017)</i></h2>
+<h4>This is a prototype bus from Optare being trialled on the 36 route from New Cross to Queens Park.</h4>
+<h4>This is London's second type of fully electric double deck bus.  This is the rival to the BYD double deck, but it is hardly a rival.  The BYD is fast and epic and works really well.  This Optare MetroDecker is pathetic by comparison.  The only good thing about it is its styling, the actual performance of this bus is completely pathetic.</h4>
+<div class="qwerty">Date: 2017<br />Max Speed: 30mph<br />Max Acceleration: 2 mph/second<br />System: BYD Electric<br />Number in service: none (was 1)</div>
+<IMG alt="" hspace=0 src="116.jpg" /><br />
+<IMG alt="" hspace=0 src="117.jpg" /><br />
+<IMG alt="" hspace=0 src="118.jpg" /><br />
+<IMG alt="" hspace=0 src="119.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+
+<h2>Yutong prototype <i>(2018)</i></h2>
+<h4>Yutong is a rival chinese bus company.  They want to enter the UK market.  This bus is entirely built by Yutong and uses no bought in parts, which gives a rather unusual feel to it and some parts look very odd.  This bus feels very much of a chinese company copying everything they think a bus needs to try to get it to sell in England.  These buses are very hard to maintain unless a company has bought a massive fleet of at least 100 buses, due to every part of the bus (down to every little detail) being proprietary.  There have been reports of these buses not lasting very long, but it is too early days to know if this is true or not.  It is unlikly that Yutong will be able to sell their electric buses in the UK.</h4>
+<div class="qwerty">Date: 2018<br />Max Speed: 30mph<br />Max Acceleration: 2.5 mph/second<br />System: Yutong<br />Number in service: 1</div>
+<IMG alt="" hspace=0 src="vh13.jpg" /><br />
+<IMG alt="" hspace=0 src="vh14.jpg" /><br />
+<IMG alt="" hspace=0 src="vh15.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+
+
+<h2>VanHool Hydrogen <i>(2018)</i></h2>
+<h4>New Hydrogen buses by VanHool. These have much better acceleration than the Wrightbus hydrogens.  These use the same hybrid system as the Boris buses.  Rather than generating electricity as an when needed, it generates electricity all the time.  This ruins the batterys quicker (as there are no clean charge cycles), but on a hydrogen bus this system has an advantage.  As hydrogen can't generate electricity quickly, this system allows a charge to be built up which gives the bus a boost of power when needed.</h4>
+<div class="qwerty">Date: 2018<br />Max Speed: 40mph<br />Max Acceleration: 3 mph/second<br />System: VanHool hydrogen<br />Number in service: none (was 2)</div>
+<IMG alt="" hspace=0 src="vh1.jpg" /><br />
+<IMG alt="" hspace=0 src="vh2.jpg" /><br />
+<IMG alt="" hspace=0 src="vh3.jpg" /><br />
+<IMG alt="" hspace=0 src="vh4.jpg" /><br />
+<IMG alt="" hspace=0 src="vh5.jpg" /><br />
+<br /><hr /><br />
+<h4>In 2019 the RV1 tourist route was cut.  Both the wrightbus and VanHool hydrogen buses now run on the 444 route along the north cirular which is a very fast road and is completly inapropriate for these buses.</h4>
+<IMG alt="" hspace=0 src="vh16.jpg" /><br />
+<iframe width="640" height="360" src="https://www.youtube.com/embed/NT90nFcogd0?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+<h2>BYD Enviro 400 city <i>(2019)</i></h2>
+<h4>Once the BYD Enviro 200s came out it was pretty obvious that they were working on the BYD Enviro 400, and it was also pretty clear that BYD were well in the leed for winning the electric bus trials.  BYD's electric busses have by far out performed their rivals.</h4>
+<h4>The allience between BYD and Alexander Dennis is more than just a bus parts deal, it is full partnership between the two companies. and the bus was jointly by both companies.  Also it is an exclusive partnership with the aim of out compoeting Alexander Dennis's biggest rival Wrightbus.</h4>
+<h4>So how does the BYD Enviro 400 perform?  It runs much more smoothly than all previous electric buses.  It is very refined and a lot of effort has been put in to perfecting it.  It uses the premium city version of the new enviro which features nicer styling and a glass staircase.</h4>
+<h4>But to my massive disappointment the bus does not have the phenomenal acceleration of the prototype BYD double deck.  It also has a very quiet motor sound, which is a bit dull.</h4>
+<h4>Another interesting feature is that it has cameras instead of wing mirrors.  Also, unlike Wrightbus, the upstairs has full sized windows which is nice.</h4>
+<div class="qwerty">Date: 2019 - present<br />Max Speed: 46mph<br />Max Acceleration: 3 mph/second<br />System: BYD<br />Number in service: Going to be loads</div>
+<br /><hr />
+<h3>Regular version</h3>
+<h4>This is the standard Enviro city design with glass windows where the staircase is.</h4>
+<IMG alt="" hspace=0 src="120.jpg" /><br />
+<IMG alt="" hspace=0 src="121.jpg" /><br />
+<IMG alt="" hspace=0 src="122.jpg" /><br />
+<IMG alt="" hspace=0 src="123.jpg" /><br />
+<IMG alt="" hspace=0 src="124.jpg" /><br />
+<IMG alt="" hspace=0 src="125.jpg" /><br />
+<IMG alt="" hspace=0 src="126.jpg" /><br />
+<IMG alt="" hspace=0 src="127.jpg" /><br />
+<br /><hr />
+<h3>Alternative version</h3>
+<h4>This version does not have the glass staircase, but instead has a glass skylight on the roof.</h4>
+<h4>As for the interior of the bus, it has the most modern and futuristic interior that I have ever seen on a London bus.</h4>
+<IMG alt="" hspace=0 src="137.jpg" /><br />
+<IMG alt="" hspace=0 src="138.jpg" /><br />
+<IMG alt="" hspace=0 src="139.jpg" /><br />
+<IMG alt="" hspace=0 src="140.jpg" /><br />
+<IMG alt="" hspace=0 src="141.jpg" /><br />
+<IMG alt="" hspace=0 src="142.jpg" /><br />
+<iframe width="900" height="500" src="https://www.youtube.com/embed/-AwOTt7dEe8?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+<h2>Caetano Electric <i>(2020)</i></h2>
+<div class="qwerty">Date: 2020<br />Max Speed: 40mph<br />Max Acceleration: 3 mph/second<br />System: Siemens<br />Number in service: Going to be loads</div>
+<h4>These use Siemens motors</h4>
+<IMG alt="" hspace=0 src="aq1.jpg" /><br />
+<IMG alt="" hspace=0 src="aq2.jpg" /><br />
+<IMG alt="" hspace=0 src="aq3.jpg" /><br />
+<IMG alt="" hspace=0 src="aq4.jpg" /><br />
+<IMG alt="" hspace=0 src="aq5.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>Wrightbus Streetdeck Hydroliner<i>(present)</i></h2>
+<div class="qwerty">Date: 2022 - present<br />Max Speed: 30mph<br />Max Acceleration: 3 mph/second<br />System: Siemens<br />Number in service: </div>
+<IMG alt="" hspace=0 src="145.jpg" /><br />
+<IMG alt="" hspace=0 src="146.jpg" /><br />
+<br /><div id="d2a" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LK70AYX,LK70AYY,LK70AYZ,LK70AZA,LK70AZB,LK70AZC,LK70AZD,LK70AZF,LK70AZG,LK70AZJ,LK70AZL,LK70AZN,LK70AZO,LK70AZP,LK70AZR,LK70AZT,LK70AZU,LK70AZV,LK70AZW,LK70AZZ','d2a')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+<h2>Wrightbus Streetdeck Electroliner<i>(2022 - 2024)</i></h2>
+<h4>After doing very badly in the electric bus trials, Wrightbus (now owned by JCB) have started producing double deck electric buses.  These use Siemens motors, which they have used for many years, starting with the Boris buses.</h4>
+<div class="qwerty">Date: 2023 - present<br />Max Speed: 46mph<br />Max Acceleration: 3 mph/second<br />System: Siemens<br />Number in service: Going to be loads</div>
+<IMG alt="" hspace=0 src="143.jpg" /><br />
+<IMG alt="" hspace=0 src="144.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+<h2>Wrightbus Streetdeck Electroliner updated version<i>(2024 - present)</i></h2>
+<div class="qwerty">Date: 2024 - present<br />Max Speed: 46mph<br />Max Acceleration: 3 mph/second<br />System: Siemens<br />Number in service: </div>
+<IMG alt="" hspace=0 src="154.jpg" /><br />
+<IMG alt="" hspace=0 src="155.jpg" /><br />
+<IMG alt="" hspace=0 src="156.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+<h2>MCV Volvo BZL single deck <i>(2024)</i></h2>
+<h4>While Volvo did not participate in the bus trial, they are now producing electric buses for London.  Volvo electric buses are very popular in europe, although most of them abroad are short range electric buses which have to be charged every time they run the length of a route.  This would not be possible in London as charging time has to be factored into the timetable.  Volvo are relatively at producing long range electric buses.</h4>
+<h4>These buses have 2 gears (which is not normal for an electric bus), they have an i-shift gearbox which has to fully disengage the engine to change gear (simular to the B5LH hybrids).</h4>
+<div class="qwerty">Date: 2024 - present<br />Max Speed: 46mph<br />Max Acceleration: 3 mph/second<br />System: Volvo<br />Number in service: </div>
+<IMG alt="" hspace=0 src="147.jpg" /><br />
+<IMG alt="" hspace=0 src="148.jpg" /><br />
+<IMG alt="" hspace=0 src="149.jpg" /><br />
+<IMG alt="" hspace=0 src="150.jpg" /><br />
+<IMG alt="" hspace=0 src="157.jpg" /><br />
+<IMG alt="" hspace=0 src="158.jpg" /><br />
+<IMG alt="" hspace=0 src="159.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>MCV Volvo BZL double deck <i>(2024)</i></h2>
+<div class="qwerty">Date: 2024 - present<br />Max Speed: 46mph<br />Max Acceleration: 3 mph/second<br />System: Volvo<br />Number in service: </div>
+<IMG alt="" hspace=0 src="160.jpg" /><br />
+<IMG alt="" hspace=0 src="161.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+<h2>Yutong double deck prototype <i>(2024)</i></h2>
+<div class="qwerty">Date: 2024<br />Max Speed: <br />Max Acceleration: <br />System: Yutong<br />Number in service: </div>
+
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+<h2>BYD double deck production bus <i>(2024 - present)</i></h2>
+<div class="qwerty">Date: 2024 - present<br />Max Speed: 46mph<br />Max Acceleration: 3 mph/second<br />System: BYD<br />Number in service: </div>
+<IMG alt="" hspace=0 src="q2.jpg" /><br />
+<IMG alt="" hspace=0 src="q3.jpg" /><br />
+<IMG alt="" hspace=0 src="q4.jpg" /><br />
+<IMG alt="" hspace=0 src="q5.jpg" /><br />
+<IMG alt="" hspace=0 src="q6.jpg" /><br />
+<IMG alt="" hspace=0 src="q7.jpg" /><br />
+<IMG alt="" hspace=0 src="q8.jpg" /><br />
+<IMG alt="" hspace=0 src="q9.jpg" /><br />
+<IMG alt="" hspace=0 src="q10.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+<h2>BYD single deck production bus <i>(2025 - present)</i></h2>
+<div class="qwerty">Date: 2024 - present<br />Max Speed: 46mph<br />Max Acceleration: <br />System: BYD<br />Number in service: </div>
+<IMG alt="" hspace=0 src="byds.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+<h2>Irizar ieTram<i>(2024)</i></h2>
+<div class="qwerty">Date: 2024 - present<br />Max Speed: <br />Max Acceleration: <br />System: Siemens<br />Number in service: </div>
+<IMG alt="" hspace=0 src="q14.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+
+<h2>Enviro 400 VEDS HD <i>(2025)</i></h2>
+<div class="qwerty">Date: 2026<br />Max Speed: <br />Max Acceleration: <br />System: VEDS HD<br />Number in service: </div>
+<IMG alt="" hspace=0 src="q11.jpg" /><br />
+<IMG alt="" hspace=0 src="q12.jpg" /><br />
+<IMG alt="" hspace=0 src="q13.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+
+
+<h2>Enviro 100 VEDS HD <i>(2024)</i></h2>
+<div class="qwerty">Date: 2026<br />Max Speed: <br />Max Acceleration: <br />System: VEDS HD<br />Number in service: </div>
+<IMG alt="" hspace=0 src="enviro100.jpg" /><br />
+<br /><br /><img src="fr.BMP" width="100%" height="12" /><br /><br />
+
+
+
+
+
+
+
+
+<br /><br /><br /><br />
+<h3>THE END</h3>
+<h4>I hope you have enjoyed reading this guide!</h4>
+<br /><hr /><br />
+<h3>Further reading...</h3>
+<a class="aaa" HREF="index.html">See the hybrid buses in London.</a><br />
+<a class="aaa" HREF="https://beno.uk/bus">See more of my bus guides</a><br />
+<a class="aaa" HREF="https://beno.uk/lookup">Find out the current location of a London bus</a><br />
+<a class="aaa" HREF="https://beno.uk">Go to the BENO homepage</a><br />
+<br /><hr /><br />
+<h4>All images (C) Beno - All Rights Reserved. (Unless stated otherwise)</h4>
+<br /><br /></div></body></html>

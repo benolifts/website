@@ -1,0 +1,1 @@
+<?php echo file_get_contents("http://countdown.api.tfl.gov.uk/interfaces/ura/instant_V1?ReturnList=StopPointName,StopCode1,StopPointType,StopPointIndicator,Latitude,Longitude,RegistrationNumber,LineName,DestinationText,DestinationName,EstimatedTime&RegistrationNumber=" . $_SERVER['QUERY_STRING']); ?>

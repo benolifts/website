@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<HTML><HEAD><title>Hybrid buses in London | Beno bus guides</title> 
+<meta name="keywords" content="bus photo" /> 
+<meta name="description" content="My photos of buses" /> 
+<meta name="Author" content="BENO" /> 
+<META NAME="robots" CONTENT="index, follow" /> 
+<META NAME="rating" CONTENT="general" /> 
+<link rel="stylesheet" href="https://beno.uk/main.css" type="text/css" />
+<style>
+
+div.qwerty{
+border:1px solid black;margin-left: 8px;margin-bottom: 4px;background: #FFFFFF;width:250px;font-size:12px;
+}
+div.qwertybig{
+border:1px solid black;margin-left: 8px;margin-bottom: 4px;background: #FFFFFF;width:480px;font-size:12px;
+}
+
+</style>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyClNI3OQRERhdUJB9VogiWQoNSE0bknw9Y&sensor=false" ></script>
+<script type="text/javascript">
+
+  ;
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'https://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+})();
+
+pathsload = 0;pathsloaderx = new Array();pathsloadery = new Array();requests = 0;sdlfhsdjlfdjlg = 0;mrdebugmode = false;  // if you want to change the start up function at a later date, you still need to set these 4 vars ate the very start
+
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// THE STARTUP FUNCTION - this makes a first request from the url inputs
+////////////////////////////////////////////////////////
+function newdiv(){
+divnumber++
+var btnaabbaabb=document.createElement("div")
+btnaabbaabb.setAttribute('id', ('div' + divnumber))
+var btnaabbaabbt=document.createTextNode('LOADING...')
+btnaabbaabb.appendChild(btnaabbaabbt)
+document.getElementById("middlediv").appendChild(btnaabbaabb)
+}
+function checkEnter(event)
+{
+    if (event.keyCode == 13) 
+   {
+       setTimeout('newdiv();golookup(document.getElementById("fghjghjfhgk").value,("div" + divnumber));document.getElementById("fghjghjfhgk").value = ""',32)
+       return false;
+    }
+}
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// MAKE REQUEST             to make a request at any time just use this code - golookup(numberplate,output_div)
+////////////////////////////////////////////////////////
+function golookup(lookuptext,divydiva){
+if (sdlfhsdjlfdjlg == 0){ // is not alread in a request
+sdlfhsdjlfdjlg = 1 // stop new requests
+document.getElementById(divydiva).innerHTML = 'LOADING...'
+divydiv = divydiva // set var of div to output
+lookuptextqqqqqq = lookuptext.replace(" ", "") // remove spaces from reg
+lookuptextqqqa = lookuptextqqqqqq.replace("%20", "") // remove url spaces from reg
+lookuptextqqq = lookuptextqqqa.toUpperCase() // to upper case
+window["mrdiv" + divydiv] = lookuptextqqq // remember the reg for a dive (to update data later on)
+innumplate = lookuptextqqq.split(",") // array of commar separated number plates
+qq = 1 // temp var will go to 0 if number plate is not valid
+q = 0
+while (q < innumplate.length){ // while loop test number plates
+if (((innumplate[q].length) > 7) || !(/^\w+$/i.test(innumplate[q]))){ // test that all number plates are valid
+qq = 0
+}
+q++
+}
+if (qq == 1){
+golookupa() // continue if valid
+}else{
+alert("Invalid numberplate")
+sdlfhsdjlfdjlg = 0
+}}else{
+alert("one request at a time")
+}}
+function golookupa(){ // THIS FUNCTION SENDS THE REQUEST
+    lookupinput = ("https://beno.uk/lookup/buslookup.php" + "?" + lookuptextqqq)
+    requests++
+    xmlHttp = null
+    xmlHttp = new XMLHttpRequest()
+    xmlHttp.onreadystatechange = aaProcessRequest
+//	xmlHttp.setRequestHeader('Cache-Control', 'no-cache')
+    xmlHttp.open( "POST", lookupinput, true )
+    xmlHttp.send( null )
+}
+function aaProcessRequest(){ // THIS FUNCTION IS THE RESPONSE FROM THE REQUEST
+if ((xmlHttp.readyState==4) && (xmlHttp.status==200)){
+if (sdlfhsdjlfdjlg == 1){
+sdlfhsdjlfdjlg = 2
+lookupoutput = xmlHttp.responseText
+if (lookupoutput == "Not found"){
+alert("FAIL")
+}else{
+displayinfomoomoo()
+}}}else{
+/////////////////////////
+/*
+if (sdlfhsdjlfdjlg == 1){  /////////// temp test to be deleted INPORTANT
+sdlfhsdjlfdjlg = 2
+lookupoutput = '[4,"1.0",1366232256654]\n[1,"Dalston Junction","50595","STBC","G",51.546203,-0.073304,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233578000]\n[1,"Essex Road / Marquess Road","75426","STBR","CG",51.545583,-0.087652,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366234036000]\n[1,"Royal Oak Road","52658","STBC","Z",51.546109,-0.061611,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233405000]\n[1,"Sadler\'s Wells Theatre","54519","STBC","UB",51.529202,-0.106144,"38","Hackney Central","Mare Street","LT61BHT",1366302774000]\n[1,"Mount Pleasant","71624","STBC","CF",51.524023,-0.111217,"38","Hackney Central","Mare Street","LT61BHT",1366302593000]'
+displayinfomoomoo()
+}
+*/
+/////////////////////////
+}}
+
+function displayinfomoomoo(){
+if (mrdebugmode){
+document.getElementById(divydiv).innerHTML = lookupoutput
+alert("debug mode")
+}
+var showItIt = lookupoutput.split("\n")
+var stupidvar = eval(showItIt[0])
+var tickytimey = timelookup(stupidvar[2])
+var showIt = new Array()
+zz = 1
+while (zz < showItIt.length){
+showIt[zz - 1] = eval(showItIt[zz])
+zz++
+}
+showIt.sort(function(a, b) {
+    var x = a[11];
+    var y = b[11];
+    return x - y;
+});
+bigcode = ""
+qw = 0
+anybusfoundyay = false
+pathsload = 0
+pathsloaderx = []
+while (qw < innumplate.length){ // while loop test number plates
+////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////// THIS IS WHERE THE TEXET IS ADDED
+////////////////////////////////////////////////////////////////////////////////
+
+// start text
+bigcode += ("<div ><div style=\"font-size:20px;padding:2px;\">" + innumplate[qw] + "</div><table><tr><td style=\"vertical-align:middle;\"><div style=\"font-size:16px;\">")
+
+
+
+
+busfoundyay = false
+window["eawsdfbhfghfdfhfsdfgdui" + qw] = busfoundyay 
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// bus first location text (if found)
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + innumplate[qw] + "\">" + innumplate[qw] + "</a> is currently at <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a>, and is on route <a target=\"_blank\" href=\"https://en.wikipedia.org/wiki/London_Buses_route_" + showIt[jj][7] + "\">" + showIt[jj][7] + "</a>, and is heading towards " + showIt[jj][8] + " / " + showIt[jj][9] + ".</div><div style=\"font-size:10px;padding:4px;\">Here are the live estimated times that it will reach the following stops..... ")
+busfoundyay = true
+anybusfoundyay = true
+window["uuuu1" + qw] = showIt[jj][1]
+window["uuuu2" + qw] = showIt[jj][2]
+window["uuuu3" + qw] = showIt[jj][3]
+window["uuuu4" + qw] = showIt[jj][4]
+window["uuuu5" + qw] = showIt[jj][5]
+window["uuuu6" + qw] = showIt[jj][6]
+window["uuuu7" + qw] = showIt[jj][7]
+window["uuuu8" + qw] = showIt[jj][8]
+window["uuuu9" + qw] = showIt[jj][9]
+
+
+
+window["eawsdfbhfghfdfhfsdfgdui" + qw] = busfoundyay
+jj = 3000000
+}
+jj++
+}
+
+if (busfoundyay){
+pathsload++
+pathsloadaa = 0
+pathsloaderx[pathsload - 1] = new Array()
+pathsloadery[pathsload - 1] = new Array()
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// time table text (if found)
+if (showIt[jj][4] == null){/////////////////////// THERE IS NOW 2 TEXTS DEPENDING ON WHETHER STOP IS NULL
+bigcode += (timelookup(showIt[jj][11]) + " - <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a><br />")
+}else{
+bigcode += (timelookup(showIt[jj][11]) + " - <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + " (stop " + showIt[jj][4] + ")</a><br />")
+}
+pathsloaderx[pathsload - 1][pathsloadaa] = showIt[jj][5]
+pathsloadery[pathsload - 1][pathsloadaa] = showIt[jj][6]
+pathsloadaa++
+}
+jj++
+}
+// end text (if found)
+bigcode += "</div></td></tr></table></div>"
+
+}else{
+// text if not found
+
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + innumplate[qw] + "\">" + innumplate[qw] + "</a> is currently not in service.</div></td></tr></table></div><hr />")
+}
+qw++
+}
+
+if (anybusfoundyay){
+bigcode += ("<div style=\"margin-top:16px;margin-bottom:16px;margin-left:auto;margin-right:auto;width:90%;height:480px;padding:8px;background-color: #dddddd;border: 1px solid #999999;-moz-border-radius: 19px;-webkit-border-radius: 19px;border-radius: 19px;-moz-box-shadow: 0px 0px 9px #000000;-webkit-box-shadow: 0px 0px 9px #000000;box-shadow: 0px 0px 9px #000000;background-image: -moz-linear-gradient(top, #ffffff, #dddddd);background-image: -ms-linear-gradient(top, #ffffff, #dddddd);background-image: -o-linear-gradient(top, #ffffff, #dddddd);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#dddddd));background-image: -webkit-linear-gradient(top, #ffffff, #dddddd);background-image: linear-gradient(top, #ffffff, #dddddd);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;\"><div id = \"goog" + divydiv + "\" style=\"width:100%;height:100%;\"></div></div>")
+}
+
+
+
+bigcode += ("<div style=\"font-size:10px\">lookup requested at " + tickytimey + " <a href=\"javascript:void(0)\" onclick=\'document.getElementById(\"" + divydiv + "\").innerHTML = \"LOADING...\";golookup(eval(\"mrdiv\" + \"" + divydiv + "\"),\"" + divydiv + "\")\'>CLICK HERE TO REFRESH</a>. Data provided by Transport for London.</div>")
+document.getElementById(divydiv).innerHTML = bigcode
+
+
+
+
+if (anybusfoundyay){
+var mapProp = {
+center: new google.maps.LatLng(51.508742,-0.120850),    zoom:10,    mapTypeId: google.maps.MapTypeId.ROADMAP
+}
+var map = new google.maps.Map(document.getElementById("goog" + divydiv),mapProp);
+var info_window = new google.maps.InfoWindow({
+content: ' '
+});
+wq = 0
+foundabus = 0
+while (wq < innumplate.length){
+if (eval("eawsdfbhfghfdfhfsdfgdui" + wq)){
+if (foundabus == 0){
+lat_min = eval("uuuu5" + wq)
+lat_max = eval("uuuu5" + wq)
+lng_min = eval("uuuu6" + wq)
+lng_max = eval("uuuu6" + wq)
+}else{
+if (eval("uuuu5" + wq) < lat_min){
+lat_min = eval("uuuu5" + wq)
+}
+if (eval("uuuu5" + wq) > lat_max){
+lat_max = eval("uuuu5" + wq)
+}
+if (eval("uuuu6" + wq) < lng_min){
+lng_min = eval("uuuu6" + wq)
+}
+if (eval("uuuu6" + wq) > lng_max){
+lng_max = eval("uuuu6" + wq)
+}}
+foundabus++
+var qweuqwi = Math.floor(Math.random()*1000000)
+window["marker" + qweuqwi]=new google.maps.Marker({
+position: new google.maps.LatLng(eval("uuuu5" + wq),eval("uuuu6" + wq)),
+});
+window["marker" + qweuqwi].setMap(map)
+window["marker" + qweuqwi].note = (innumplate[wq] + " is currently at " + eval("uuuu1" + wq) + ".<br />It's on the " + eval("uuuu7" + wq) + " to " + eval("uuuu8" + wq) + " / " + eval("uuuu9" + wq) + ".")
+google.maps.event.addListener(eval("marker" + qweuqwi), 'click', function() {
+info_window.content = this.note
+info_window.open(this.getMap(), this);
+})}
+wq++
+}
+anooqqq1 = 0
+while (anooqqq1 < pathsloaderx.length){
+flightPlanCoordinates = new Array()
+anooqqq2 = 0
+while (anooqqq2 < pathsloaderx[anooqqq1].length){
+flightPlanCoordinates[anooqqq2] = new google.maps.LatLng(pathsloaderx[anooqqq1][anooqqq2],pathsloadery[anooqqq1][anooqqq2])
+anooqqq2++
+}
+flightPath = new google.maps.Polyline({
+    path: flightPlanCoordinates,
+    geodesic: true,
+    strokeColor: '#0000DD',
+    strokeOpacity: 1.0,
+    strokeWeight: 2
+  });
+flightPath.setMap(map);
+anooqqq1++
+}
+if (foundabus > 1){
+map.fitBounds(new google.maps.LatLngBounds(
+  new google.maps.LatLng(lat_min, lng_min),
+  new google.maps.LatLng(lat_max, lng_max)
+))
+}else if (foundabus == 1){
+map.setCenter(new google.maps.LatLng(lat_max, lng_max));
+map.setZoom(14);
+}}
+
+
+
+
+
+
+
+
+sdlfhsdjlfdjlg = 0
+}
+function timelookup(unix_timestamp){
+var date = new Date(unix_timestamp);
+var hours = date.getHours();
+var minutes = date.getMinutes();
+if (minutes < 10){
+var formattedTime = (hours + ':0' + minutes);
+}else{
+var formattedTime = (hours + ':' + minutes);
+}
+return(formattedTime)
+}
+</script>
+</head>
+<BODY>
+<div class="left"><iframe src="https://beno.uk/side.html"></iframe></div><div class="main">
+	
+<h1>Hybrid buses in London</h1>
+<h3>Welcome to my guide to hybrid buses in London.</h3>
+<h4>In 2005 to around 2012 Transport for London was trialling loads of different types of hybrid buses, to reduce carbon emissions.</h4>
+<h4>Today there are 3 main types of hybrid bus in London, The Enviro 400H BAE, Wrightbus Volvo B5LH, and of course Boris's Bus (Siemens).  At the current moment, every bus in the center of London (Zone 1) is now either a hybrid or electric.  The first hybrid buses came out in 2005 as a trial of new technoligy, and by around 2018 every bus in zone 1 was replaced with a hybrid bus, along with a few electric buses.  This is pretty good going.  The buses were rolled out over a relitivly short time period.  Now today the same thing is happening but with electric buses, and all of the hybrid buses are currently being replaced with electric.  Things change fast in London!</h4>
+<hr />
+<h4>The hybrid buses were first introduced as part of the hybrid bus trials.  Lots of different technologys were experimented with.  There was a wide variety of different types of buses.  It was a massive experiment which drove technological advances.</h4>
+<h4>There have many hybrid technoligies trialed including series hybrid and parelell hybrid.   Today, very sadly, not a single bus from the original trials is still in service.  It was very fun riding on buses with such interesting and different drive systems.  The winners of the Bus trials are the Enviro 400H BAE and the Volvo B5LH i-shit, which were rolled out across London, along with Boris's vanity bus.  After the hybrid bus trials, the winning buses were rolled out fast across London, but while this roll out was happening a new set of bus trials were taking place, the electric bus trials.  And at this moment of time (2020) the electric bus trials have finished and electric buses are being rolled out fast and the hybrids are being redistributed from zone 1 to routes away from the city center.  This page is about the hybrid bus trial, and I have done a seperate page about the <a HREF="electric.html">electric bus trials</a></h4>
+<hr />
+<h4>At the time of the trials I was not happy with news reports about London hybrid buses.  These often have a photo of a different bus to the one they are talking about.  These articles are very imprecise and get muddled between the different buses.  This inspiried me to make this guide.</h4>
+<h4>For example, If you look at articles on the internet about the current hydrogen buses in London, you will be amazed at how many of these use photos of the old Citaro Hydrogens (long since gone out of service), VERY LAZY REPORTING.</h4>
+<h4>I wrote this bus guide after seeing so much very poor reporting. Also I am sick of Boris's bus getting too much media attention (when there are other hybrid buses which are far better).</h4>
+<h4>My hybrid bus guide precisly looks at all the different low emmisions buses and the design and technology behind them. I hope you enjoy reading it. This page show the evolution of the hybrid bus.</h4>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+<h2>Myllennium Gas buses <i>(1999)</i></h2>
+<h4>The popular model of bus, the East Lancs Myllennium, was first debut for the Millennium Dome shuttle (for the one year that the Dome was open during the year 2000).</h4>
+<h4>The Millennium was a major event, and many companies chose this time to lanch new products and celebrate new technology. So along with everyone else East Lancs were wanting to show of there (at the time) brand new design of bus, the Myllennium.</h4>
+<h4>17 Myllenniums were built for the Millennium, and to be with the millennium fever of exciting new technology, 3 of these buses were powered by gas (At the time people thought that gas was the future to reduce CO2 emmisions, but this never really took off). I can remember riding on these buses to the Dome when I was very young, but this was long before the days of Youtube (There are no known videos on the internet of these buses, which means that sadly the sound they made was never recorded).</h4>
+<h4>The 3 gas buses were withdrawn from service a couple of years after the dome closed (I'm guessing that TFL thought it wasn't worth getting in the gas for only 3 buses). The rest of the buses ran until 2011, where they were sold off.</h4>
+<h4>You can tell apart these original Millennium Myllenniums as they have a custom numberplate with the letters "GMT" (the 3 gas ones: V8GMT V9GMT V10GMT). What has happened to these buses is unknown.</h4>
+<div class="qwerty">Date: 1999 (withdrawn: 2004?)<br />Max Speed: ???<br />Max Acceleration: ???<br />System: ???<br />Number in service: none (was 3)</div>
+<IMG alt="" hspace=0 src="4.jpg" /><br />(C) <a href="https://www.gakei.com/" target="_blank">GAKEI</a> - (<a href="https://creativecommons.org/licenses/by-nc-nd/3.0/hk/" target="_blank">CC BY-NC-ND 3.0</a>)<br />
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+<h2>Wrightbus Electrocity Siemens (previously Enova) <i>(2005)</i></h2>
+<h4>These 6 buses were the first diesel-electric hybrids in London (named the "WHY" fleet), they run on the 360 route from Elephant to Kensington (by Go Ahead, London Central). These were built in 2005 and entered service in 2006. These buses originally used the Enova hybrid system (which makes a nice sound). They were modernized in 2011, and the Enova system was replaced with the Siemens ELFA hybrid system. Despite being the first, these buses are still in service, outlasting many other hybrids.</h4>
+<h4>Both the original Enova system and the replacement Siemens system work in a similar way. The engine is used to generate electricity to charge the batteries, and an electric motor drives the bus. (There is no direct connection between the engine and the wheels).</h4>
+<h4>Today the WHY fleet contains 13 buses...</h4>
+<h4>WHY1 to WHY6 - The original 6 buses (originally were Enova, now converted to Siemens)</h4>
+<h4>WHY7 - Not really part of the fleet (see section below) it originally looked different to the others until it was modernized in 2011. (originally was Enova, now converted to Siemens)</h4>
+<h4>WHY8 to WHY13 - These 6 buses were built in 2011 to add to the fleet (I have no idea why Wrightbus continued to produce this now old design of bus. Why didn't they use their new styles of single decker. This is very strange). These buses use the Siemens system.</h4>
+<div class="qwerty">Date: 2005 (modernized: 2011)<br />Max Speed: 35mph<br />Max Acceleration: 2.5 mph/second<br />System: Siemens (were Enova)<br />Number in service: 13</div>
+<IMG alt="" hspace=0 src="12.jpg" /><br />(C) <a href="https://www.flickr.com/photos/34085730@N06/" target="_blank">eastleighbusman</a> - (<a href="https://creativecommons.org/licenses/by-nd/2.0/" target="_blank">CC BY-ND 2.0</a>)<br />
+<br /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/6UAmJ0k4mz0?rel=0" frameborder="0" allowfullscreen></iframe>
+<hr /><div id="d7" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LX06ECN,LX55EAC,LX55EAE,LX55EAF,LX55EAG,LX55EAJ,LX57CLZ,LX11DVA,LX11DVB,LX11DVC,LX11DVF,LX11DVG,LX11DVH','d7')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+<h2>Wrightbus Electrocity Enova <i>(2007)</i></h2>
+<h4>These 6 diesel-electric buses were built in 2007, (Since these were new "state of the art" buses, I have no idea why Wrightbus didn't use their smart new series 1 design of bodywork). Five of these buses went to route 129 (Millennium Dome - Greenwich), and one went to route 360 and became part of the "WHY" fleet (WHY7) as mentioned above.</h4>
+<h4>In 2011 Abellio lost the contract for the 129 route, and the five electrocitys were moved to the other side of London, to the R70 route,  (Hampton - Richmond). Sadly in 2013 these buses were withdrawn.</h4>
+<div class="qwerty">Date: 2007 (withdrawn: 2013)<br />Max Speed: 35mph<br />Max Acceleration: 2.5 mph/second<br />System: Enova<br />Number in service: 0</div>
+<IMG alt="" hspace=0 src="13.jpg" /><br />(C) <a href="https://commons.wikimedia.org/wiki/User:Unisouth" target="_blank">eastleighbusman</a> - (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>)<br />
+<br /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/dPHfSDCfZpo?rel=0" frameborder="0" allowfullscreen></iframe>
+<h4>Further reading.....<br />
+<a href="https://www.enovasystems.com" target="_blank">Enova Website</a></h4>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+<h2>Wrightbus Hybrid HEV1 Prototype <i>(2006)</i></h2>
+<h3>The world's first Double Deck Hybrid</h3>
+<h4>This bus (LJ07ECE) was built in 2006 (but registered in 2007), and uses the Siemens diesel-electric hybrid system. It cost £285,000. It ran on Arriva London from 2007, on the 141 route (London Bridge - Palmers Green), then moved to London "East Thames Buses" in 2008 and ran on route 1 (Canada Water - Tottenham Court Road). In 2010 it was withdrawn from London, and moved to the Park and Ride service in Bath, painted into First livery (where its fame for being the worlds first hybrid double deck had been forgotten). This bus has sadly now been withdrawn.</h4>
+<h4><a href="https://en.wikipedia.org/wiki/Wright_Pulsar_Gemini_HEV" target="_blank">see Wikipedia article</a></h4>
+<IMG alt="" hspace=0 src="5.jpg" /><br />(C) <a href="https://commons.wikimedia.org/wiki/User:Geof_Sheppard" target="_blank">Geof Sheppard</a> - (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>)<br />
+<br /><hr />
+<h3>Second Prototype <i>(2008)</i></h3>
+<h4>The second prototype (WH1) never ran in London. It was delivered to Dublin Bus in Ireland in late 2008. It also used the Siemens hybrid system, and it had many technical problems. In 2012 it was sold to Ensign in Essex, where it was repainted to a smart new livery, but on the 10th June 2012 it caught fire in Ensign's Depot and was destroyed.</h4>
+<br /><hr />
+<h3>Third Prototype <i>(2008)</i></h3>
+<h4>The third bus (WHD1) was built in 2008, it ran on Go Ahead London General on route 141, also using the Siemens hybrid system. (REG: LX58CWJ). In 2012 this bus was withdrawn from service (I'm guessing this might be due to concerns that it might also catch fire).</h4>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+<h2>Scania Omnicity Ethanol <i>(2007)</i></h2>
+<h4>This demonstrator was built in 2007 and ran in London in 2008 and 2009. It was then ran in <a href="https://www.flickr.com/photos/21611052@N02/4137404241/" target="_blank">Reading</a>, and today it is now condemned to doing <a href="https://www.flickr.com/photos/kjs251/7088590133/" target="_blank">rail replacement work</a> (I don't know if its still using ethanol). Reg: YN07LHD.</h4>
+<div class="qwerty">Date: 2007 (in service in London 2008 - 2009)<br />Max Speed: ???<br />Max Acceleration: ???<br />System: Scania Ethanol<br />Number in service: 1</div>
+<IMG alt="" hspace=0 src="6.jpg" /><br />(C) <a href="https://commons.wikimedia.org/wiki/User:Arriva436" target="_blank">Arriva436</a> - (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>)<br />
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+<h2>Optare Versa Hybrid HOV1 <i>(2007)</i></h2>
+<h4>There is only one of this type (OP07ARE aka "Optare the bus"). It used to run on the 360 route (Elephant to Kensington) with the Wrightbus Electrocitys (you often had to wait a while for it to turn up). Also, just like the Electrocitys, this bus uses the Siemens diesel-electric hybrid system, but it seemed to have better acceleration than the wrightbuses.</h4>
+<h4>Sadly this bus has now been withdrawn. I have no idea why. In 2015 it entered service again.  It is now run by Quality Line in Epson.</h4>
+<div class="qwerty">Date: 2007 (withdrawn: 2013)<br />Max Speed: 40mph<br />Max Acceleration: 3 mph/second<br />System: Siemens<br />Number in service: none (was 1)</div>
+<IMG alt="" hspace=0 src="8.jpg" /><br />
+<IMG alt="" hspace=0 src="9.jpg" /><br />
+<IMG alt="" hspace=0 src="10.jpg" /><br />
+<IMG alt="" hspace=0 src="11.jpg" /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/-YwtUwSI7qk?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="optare1" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('OP07ARE','optare1')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+<h2>Wrightbus 2 Hybrids HW <i>(2008)</i></h2>
+<h3>Not to be confused with the identical looking Wrightbus Volvo hybrids.</h3>
+<h4>These were 10 very nice hybrids, with fast acceleration, using the Siemens diesel-electric hybrid system. (these HWs are proper diesel-electric hybrids, unlike the HVs). 5 of these were listed as the "HW" fleet and ran on the 141 route (London Bridge - Palmers Green), the other 5 ran on the 328 route (Golders Green - Chelsea).</h4>
+<h4>Even when these buses were new they did not run very often. There were many problems with them. It used to be very rare to see one running, and sadly sometime around 2012 these buses were withdrawn. They were brought by Ensign and the hybrid system on all of them was replaced with the updated Seimens system from Boris's bus.</h4>
+<div class="qwerty">Date: 2008 (withdrawn: 2012?)<br />Max Speed: 50mph<br />Max Acceleration: 4 mph/second<br />System: Siemens<br />Number in service: 0, used to be 10 (was 11 if you include the third prototype, see above)</div>
+<IMG alt="" hspace=0 src="14.jpg" /><br />(C) <a href="https://commons.wikimedia.org/wiki/User:Arriva436" target="_blank">Arriva436</a> - (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">CC BY 3.0</a>)<br />
+<br /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/2gMK_1wnSMo?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="d6" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LJ09KRG,LJ58AVG,LJ58AVK,LJ09KRK,LJ09KRN,LK58ECV,LK58ECW,LK58ECX,LK58ECY,LK58ECZ','d6')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+<h2>Horrid Volvo B5LH Wrightbuses <i>(2009)</i></h2>
+<h4>While the HWs are true hybrids, these HV buses are actually combined hybrids (also known as Parallel hybrids). This means these use both diesel electric power and conventional power.</h4>
+<h4>True hybrid buses are never driven by the engine. The engine only generates the electricity to the electric motor. But with these buses the electric motor is only used when the bus first starts, then the bus switches back to the more conventional way of powering the bus directly by the diesil engine.</h4>
+<h4>Even though the hybrid system is rather half hearted compared to the others, I would not have minded it if that was it, but no, there are many other problems with these crap buses. Firstly they very rarely go into electric mode, most of the time the buses are only driven by the diesil engine and the electric motor is hardly ever used. Secondly, when the bus is in electric mode the electric motor only speeds it up to 8 mph then it switches back to engine driven mode. Thirdly, when it switches from electric to engine driven mode there is a long delay with no acceleration. And finally, worst of all, when its in engine driven mode it has the most horrid gear changes. Since the late 70s there has been an amazing amount of technology put into bus gearboxes, buses have always had some of the best gearboxes by awesome companies, mainly VOITH, ZF and Allison. These gearboxes do not loose acceleration while changing gear. In the world of cars, manual gearboxes are common place, but in the world of buses, manual gearboxes have been non-existant for years. A smooth ride is the De facto standard in buses for decades. It is discusting that a company as large as Volvo thinks it is acceptable to use their lorry gearbox which changes gear as badly as a manual gearbox in a modern bus. These buses are total crap. The only good thing I can say about them is they do switch off their engines in electric mode (I never understood why early Siemens and BAE hybrids don't do this, although this feature is present in all their new buses).</h4>
+<div class="qwerty">Date: 2009<br />Max Speed: 55mph<br />Max Acceleration: 4.5 mph/second (but cuts out on gear-changes)<br />System: Volvo<br />Number in service: 6</div>
+<h4>6 prototypes of these buses (HV1 - HV6) were built in 2009, and are the Wrightbus 1 design, These are now the only double deck Wrightbus 1 hybrids in service. As with the other experementle hybrids, these buses were painted to advertise that they are hybrid.</h4>
+<IMG alt="" hspace=0 src="15.jpg" /><br />(C) <a href="https://www.flickr.com/photos/34085730@N06/" target="_blank">eastleighbusman</a> - (<a href="https://creativecommons.org/licenses/by-nd/2.0/" target="_blank">CC BY-ND 3.0</a>)<br />
+<br /><div id="d5" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LJ09KRU,LJ09KOE,LJ09KOU,LJ09KOH,LJ09KOV,LJ09KOW','d5')">CLICK HERE FOR THE CURRENT LOCATION OF THE 6 PROTOTYPES OF THESE BUSES</a></div>
+<br /><hr />
+<h3>Horrid Volvo B5LH Wrightbus series 2s <i>(2010 - 2013)</i></h3>
+<h4>There are now loads of these horrid buses, they are one of the three large fleets of hybrids in London, with serveral hundred buses.</h4>
+<h4>Wrightbus decided that due to the many problems with the Siemens double deck hybrids, that they are were to end their long running partnership with Siemens, and would no longer use Siemens as their provider of hybrid systems. AT THIS POINT WHAT THEY SHOULD HAVE DONE IS TO HAVE DECIDED TO USE BAEs AWESOME HYBRID SYSTEM. But no, Wrigtbus decided that all of their new buses would use the horrid Volvo system. It is shocking that anyone could think that the Volvo system was the slightest bit acceptable in a modern bus.</h4>
+<h4>So from 2010 onwards all new Wrightbus hybrids now use the Volvo system, and these crap buses sold in there hundreds. The reason for this is that bus companies just want to run somthing that says "hybrid" so that they look green, and I'm guessing that these are the cheapest of the double deck hybrids. These buses are Wrightbus series 2 (The prototype were wrightbus series 1), and they no longer have the nice hybrid paintwork.</h4>
+<div class="qwerty">Date: 2010 (in production until 2013)<br />Max Speed: 55mph<br />Max Acceleration: 4.5 mph/second (but cuts out on gear-changes)<br />System: Volvo<br />Number in service: LOADS</div>
+<IMG alt="" hspace=0 src="2.jpg" /><br />
+<IMG alt="" hspace=0 src="3.jpg" /><br />
+<IMG alt="" hspace=0 src="41.jpg" /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/pXZ6kvT9u_0?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+<h2>Optare Tempos <i>(2009)</i></h2>
+<h4>These 10 buses were a fail.  They entered service in 2009.  5 of them were run by Stagecoach on route 380 (Lewisham - Woolwich) but often on other routes, the other 5 were run by Metroline on route E8 (Ealing Boadway to Brentford).  Both companies had withdrawen these buses by 2015.</h4>
+<h4>On the outside these looked very nice, but that is the only thing that was good about them. These buses are combined hybrids (aka Parallel hybrid), as I said above I don't like this system, as its not a true hybrid. These buses had a hybrid system by the large gearbox manufacturer Allison. Although Allison's normal gearboxes are great, their attempt at doing a hybrid was terrible.  These buses were very slow and rumbly.</h4>
+<div class="qwerty">Date: 2009<br />Max Speed: 30mph<br />Max Acceleration: 2 mph/second<br />System: Allison<br />Number in service: 0 (was 10)</div>
+<IMG alt="" hspace=0 src="21.jpg" /><br />
+<IMG alt="" hspace=0 src="22.jpg" /><br />
+<IMG alt="" hspace=0 src="23.jpg" /><br />
+<IMG alt="" hspace=0 src="24.jpg" /><br />
+<IMG alt="" hspace=0 src="25.jpg" /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/QsbKgoAuopI?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="d3" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LK58CUA,LK58CTZ,LK09EKH,LK58CTY,VLT14,LX09BGU,YJ08PGO,LX09BGV,LK09EKG,LX09BGK','d3')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+
+<h2>Alexander Dennis Enviro 400H</h2>
+<h4>This is the most common type of hybrid bus. These are very nice buses and have fast acceleration. These buses use the BAE diesel-electric hybrid system, and is by far the best hybrid system.</h4>
+<h4>The BAE hybrid system is by far the best. This is a proper diesil electric system (engine generates the electricity, electric motors drive the wheels). What makes the BAE system stand out from its rivals is that it just works seemlessly and perfectly.</h4>
+<hr />
+<h3>The 12 prototype Enviro 400Hs <i>(2008)</i></h3>
+<h4>In 2008, 12 prototypes were built, and are painted to advertise that they are hybrid. These buses turned out to be very reliable and this led to the Enviro 400H selling in their hundreds.</h4>
+<h4>Two of them (ADH1 and ADH2) are ran by London United, Five of them (TEH915 - TEH919) are ran by Metroline on route 16 (Victoria - Cricklewood). And the other five (EH1 - EH5) are ran by Go-Ahead on route 24 (Pimlico - Hampstead Heath) until November 2012 when Go-Ahead lost the contract for the route. They now run on route ???</h4>
+<div class="qwerty">Date: 2008<br />Max Speed: 60mph<br />Max Acceleration: 4.5 mph/second<br />System: BAE<br />Number in service: 12</div>
+<IMG alt="" hspace=0 src="16.jpg" /><br />
+<IMG alt="" hspace=0 src="17.jpg" /><br />
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/qBfxuOuDpKs?rel=0" frameborder="0" allowfullscreen></iframe>
+
+<br /><div id="d9" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('SN58EOR,SN58EOS,SN08AAO,LK58CPN,LK58CPO,LK58CPU,LK58CPV,LX58DDJ,LX58DDK,LX58DDL,LX58DDN,LX58DDO','d9')">CLICK HERE FOR THE CURRENT LOCATION OF THE 12 PROTOTYPES OF THESE BUSES</a></div>
+<br /><hr />
+<h2>Enviro 200H <i>(2009)</i></h2>
+<h4>This is the single deck version of the Enviro 400H. These 5 buses (fleet HDE) were built in 2009 and run on route 371 (Kingston - Richmond).</h4>
+<div class="qwerty">Date: 2009<br />Max Speed: 50mph<br />Max Acceleration: 3.5 mph/second<br />System: BAE<br />Number in service: 5</div>
+<IMG alt="" hspace=0 src="7.jpg" /><br />(C) <a href="https://www.flickr.com/photos/tgphotos/" target="_blank">TGPhotos</a> - (<a href="https://creativecommons.org/licenses/by-nc-nd/2.0/" target="_blank">CC BY-NC-ND 2.0</a>)<br />
+<IMG alt="" hspace=0 src="57.jpg" /><br />
+<IMG alt="" hspace=0 src="58.jpg" /><br />
+<IMG alt="" hspace=0 src="59.jpg" /><br />
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/onTrKjBR3gA?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="d4" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('SN09CHC,SN09CHD,SN09CHF,SN09CHG,SN09CHH','d4')">CLICK HERE FOR THE CURRENT LOCATION OF THESE BUSES</a></div>
+<br /><hr />
+<h2>Enviro 400H Production version <i>(2010 - 2011)</i></h2>
+<h4>From 2010 to 2011 loads of Enviro 400Hs have entered service. These don't have the nice paintwork, and only say hybrid in a small font.</h3>
+<div class="qwerty">Date: 2010 - 2011<br />Max Speed: 60mph<br />Max Acceleration: 4.5 mph/second<br />System: BAE<br />Number in service: LOADS</div>
+<IMG alt="" hspace=0 src="18.jpg" /><br />
+<IMG alt="" hspace=0 src="26.jpg" /><br />
+<IMG alt="" hspace=0 src="19.jpg" /><br />
+<IMG alt="" hspace=0 src="20.jpg" /><br />
+<IMG alt="" hspace=0 src="40.jpg" /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/mdM5F6noDSI?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><hr />
+<h2>Enviro 400H improved version <i>(2012 - 2014)</i></h2>
+<h4>In 2012 the Enviro 400H was updated. There were many improvements with the hybrid system, and they make a slightly different sound. Also they now turn their engines off when not generating electricity.</h3>
+<div class="qwerty">Date: 2012 - 2014<br />Max Speed: 60mph<br />Max Acceleration: 4.5 mph/second<br />System: BAE<br />Number in service: LOADS</div>
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/BcW1vBIEkqU?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+
+
+
+<h2>Boris's Bus</h2>
+<h4>This is one of Boris's vanity projects. The 8 prototypes cost £10,000,000 (£1,250,000 each). These are far more expensive than a normal hybrid bus which would cost £320,000! and a normal bus double-deck bus costs around £200,000. These are very snazzy futuristic buses, they are built by Wrightbus and use the Siemens Diesel-electric hybrid system (Very strange as mentioned earlier Wrightbus ditched Siemens).</h4>
+<h4>These buses have been custom designed for London, they have 2 stair cases, and an open platform on the back like the old routemasters. There is one word that totally sums up every thing about these buses, BORIS.</h4>
+<h4>In case you don't know, Boris is London's local nutter, who is playing at being mayor. He likes wasting tax payers money on big spectacular projects, which he likes doing as it creates publicity for him. But meanwhile he has cut many other things that are necessary but not spectacular (like the Croydon tram extension). Also, despite the fact he seems like a buffoon, he is currently proposing a very dangerous project, his airport in the Thames estuary (which would have devastating effects in an environmentally sensitive area).</h4>
+<hr />
+<h3>The 8 prototypes <i>(2011)</i></h3>
+<h4>These are run by Arriva on the 38 route, but for some odd reason, only a couple seem to be in service at one time.</h4>
+<div class="qwerty">Date: late 2011<br />Max Speed: 40mph<br />Max Acceleration: 2.5 mph/second<br />System: Siemens<br />Number in service: 8</div>
+<IMG alt="" hspace=0 src="38.jpg" /><br />(C) <a href="https://en.wikipedia.org/wiki/User:Badudoy" target="_blank">Badudoy</a> - (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>)<br />
+<IMG alt="" hspace=0 src="39.jpg" /><br />(C) <a href="https://en.wikipedia.org/wiki/User:Andrew_Davidson" target="_blank">Andrew Davidson</a> - (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>)<br />
+<IMG alt="" hspace=0 src="34.jpg" /><br />
+<IMG alt="" hspace=0 src="35.jpg" /><br />
+<IMG alt="" hspace=0 src="36.jpg" /><br />
+<IMG alt="" hspace=0 src="37.jpg" /><br />
+<IMG alt="" hspace=0 src="42.jpg" /><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/cqg-7b44KU8?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="d1" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LT61AHT,LT61BHT,LT61CHT,LT12DHT,LT12EHT,LT12FHT,LT12GHT,LT12HHT','d1')">CLICK HERE TO FIND OUT WHERE BORIS's BUSES ARE CURRENTLY LOCATED</a></div>
+<br /><hr />
+<h3>The production buses <i>(2013 - 2015)</i></h3>
+<h4>Boris has now decided to buy 600 of these buses. These buses have poor acceleration. Despite the high development cost of the prototypes, 600 production buses of Boris's Bus are now being built! These cost £354,000 which is a reasonable price (Although at one point they were trying to claim that each bus costed £266,000). Also these buses have very slow acceleration and a poor top speed. Despite getting all the medias attention, these buses are nowhere near as good as the Enviro 400Hs.</h4>
+<div class="qwerty">Date: 2013 - 2014<br />Max Speed: 40mph<br />Max Acceleration: 2.5 mph/second<br />System: Siemens<br />Number in service: 600</div>
+<IMG alt="" hspace=0 src="43.jpg" /><br />
+<IMG alt="" hspace=0 src="44.jpg" /><br />
+<IMG alt="" hspace=0 src="45.jpg" /><br />
+<IMG alt="" hspace=0 src="46.jpg" /><br />
+<IMG alt="" hspace=0 src="47.jpg" /><br />
+<IMG alt="" hspace=0 src="48.jpg" /><br />
+<IMG alt="" hspace=0 src="49.jpg" /><br />
+<iframe width="480" height="360" src="//www.youtube.com/embed/GljeX4drHok?rel=0" frameborder="0" allowfullscreen></iframe>
+<iframe width="1024" height="610" src="//www.youtube.com/embed/jddo96rRnmU?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><hr />
+<h3>Updated version <i>(2015 - 2016)</i></h3>
+<h4>The main update was to have a sliding door at the back.  This was because the rear door was never used as an open platform (apart from when the prototypes were brand new).  A few online sources said that the updated version would be made slightly lighter so it could accelerate faster, but I don't belive that actually happened.</h4>
+<IMG alt="" hspace=0 src="q1.jpg" /><br />
+<br /><hr />
+<h3>Short version prototype <i>(2016)</i></h3>
+<h4>A one of prototype of a shorter version of the Boris bus</h4>
+<br /><div id="ad1" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('LTZ1812','ad1')">CLICK HERE TO FIND OUT WHERE THIS BUS IS</a></div>
+<br /><hr />
+<h3>Buses in Skopje</h3>
+<h4>Skopje also has fake routemaster buses, but their ones are even worse. It is not even hybrid, and the space at the fropnt, where the engine would be on an original routemaster, is purely decorative, as it is a rear engine bus.</h4>
+<IMG alt="" hspace=0 src="q15.jpg" /><br />
+<br /><hr /><br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+<h2>Wrightbus series 2.5 <i>(2014)</i></h2>
+<h4>This was a major product launch by Wrightbus. This was originally meant to be Wrightbus's brand new styling for series 3, their all new bus. Wrightbus needed a new stunning bus design, especially with the all new Enviro 400 about to be launched. But after a year, Wrightbus realised that they hadn't got it right, and decided that these were actually not the full new design (and are actually series 2.5).</h4>
+<h4>This is not the first time that Wrightbus have came out with a new design, with a new back, only to be superceded after a year with the same bus but with a new front as well. This is what happened in 2008/2009 with series 1.5 with the new series 2 back, but the series 2 front had not yet come out.</h4>
+<h4>(History of Wrightbus: Old series: 1996 - 2007, Series 1: 2004 - 2009, Series 2: 2009 - 2014, Series 3: 2014 onwards).</h4>
+<h4>The Wrightbus series 2.5 has very similar styling at the front to the series 2 but with the addition of LEDs below the headlights. But the major update is at the back with completly revamped styling.</h4>
+<h4>And now we come on to the most major change, which is rather odd and controversial, which is that Wrightbus have gone against the unwritten rule since the double deck bus was invented and have made the bus out of proportion with the upstairs windows being smaller than the downstairs windows. (This isn't the first time wrightbus has done this, as Boris's buses have the upstairs windows smaller, but you don't notice it since Boris's buses look very unusual in the first place).</h4>
+<h4>Despite this being Wrightbus's all new bus, it still uses the same old crappy Volvo hybrid system. And as for the interior, it doesn't look much different. These buses are not as good as I hoped, and Wrightbus also thought the same thing, as in 2015 the new design of Series 3 was launched (with new styling at the front), but we will come to this later in the guide.</h4>
+<div class="qwerty">Date: 2014<br />Max Speed: 55mph<br />Max Acceleration: 4 mph/second (but cuts out on gear-changes)<br />System: Volvo<br />Number in service: A couple of major routes use these buses</div>
+<IMG alt="" hspace=0 src="60.jpg" /><br />
+<IMG alt="" hspace=0 src="61.jpg" /><br />
+<IMG alt="" hspace=0 src="62.jpg" /><br />
+<IMG alt="" hspace=0 src="63.jpg" /><br />
+<IMG alt="" hspace=0 src="64.jpg" /><br />
+<IMG alt="" hspace=0 src="65.jpg" /><br />
+<IMG alt="" hspace=0 src="66.jpg" /><br />
+<IMG alt="" hspace=0 src="67.jpg" /><br />
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+<h2>All New Enviro 400H BAE <i>(late 2014 - 2016)</i></h2>
+<h4>The all new Enviro 400 (which should have been called the Enviro 450) is a complete redesign of the Enviro 400.</h4>
+<h4>It has complely new styling, and it looks great. Also, unlike a lot of London buses, it also looks great on the inside. Also it has been designed to be very easy for bus operators to maintain.</h4>
+<h4>The new Enviro 400H BAE is totally awesome. It uses the updated BAE hybrid system, as used on the 2013 Enviro 400s, and ir runs very well. It has awesome acceleration, and is by far the fastest Euro 6 bus on the market. It accelerates to 30mph in just 10 seconds, with a peek acceleration of over 4mph/second. This is good for a normal bus, let alone a euro 6 bus.</h4>
+<h4>The new Enviro 400H BAE is by far the best bus on the market. It is a series hybrid (the bus is only driven by the electric motor and the engine generates the electricity). These buses have started running on the 109 route from Croydon to Brixton.</h4>
+<div class="qwerty">Date: late 2014 - 2016<br />Max Speed: 60mph<br />Max Acceleration: 4.5 mph/second<br />System: BAE<br />Number in service: A couple of major routes</div>
+<IMG alt="" hspace=0 src="68.jpg" /><br />
+<IMG alt="" hspace=0 src="69.jpg" /><br />
+<IMG alt="" hspace=0 src="70.jpg" /><br />
+<IMG alt="" hspace=0 src="71.jpg" /><br />
+<IMG alt="" hspace=0 src="72.jpg" /><br />
+<IMG alt="" hspace=0 src="73.jpg" /><br />
+<IMG alt="" hspace=0 src="74.jpg" /><br />
+<IMG alt="" hspace=0 src="75.jpg" /><br />
+<br /><hr />
+<h2>The Fake New Enviro <i>(2015 - 2016)</i></h2>
+<h4>Typical Stagecoach.  They take something awesome and make it crap.  Stagecoach love takeing the awesomeness out of epic buses (for example in the late 2000s they bought some original non hybrid Enviro 400s, but on a stupid Scania chassis).</h4>
+<h4>And once again Stagecoach has ruined an epic bus.  They have gone and bought the new Enviro 400, BUT THEY HAVE PUT IT ON A VOLVO B5LH CRAP HYBRID CHASSIS.</h4>
+<h4>Who in their right mind would want to get the awesome new Enviro without BAE but instead with the horrid Volvo hybrid system with crap gearchanges.</h4>
+<div class="qwerty">Date: 2015 - 2016<br />Max Speed: 55<br />Max Acceleration: 4 mph/second (but cuts out on gear-changes)<br />System: Volvo<br />Number in service: Too many</div>
+<IMG alt="" hspace=0 src="94.jpg" /><br />
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+<h2>Wrightbus series 3 <i>(2015 - 2016)</i></h2>
+<h4>After seeing the all new Enviro, Wrightbus decided that they needed to do better, so they updated the front of their series 3 design (with the original now called series 2.5). It still seems odd having a brand new design of bus replacing the new design just one year before.</h4>
+<h4>Once again it has Volvo's stupid hybrid system. The gear changes are so sick making, total loss of power when changing but then fast 4 mph/sec when in gear, this is a very irritating motion. The gear changes feels like I am on a bus from the 60s.</h4>
+<div class="qwerty">Date: 2015 - 2016<br />Max Speed: 55mph<br />Max Acceleration: 4 mph/second (but cuts out on gear-changes)<br />System: Volvo<br />Number in service: A couple of major routes use these buses</div>
+<IMG alt="" hspace=0 src="80.jpg" /><br />
+<IMG alt="" hspace=0 src="81.jpg" /><br />
+<IMG alt="" hspace=0 src="82.jpg" /><br />
+<IMG alt="" hspace=0 src="83.jpg" /><br />
+<IMG alt="" hspace=0 src="84.jpg" /><br />
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/l-rv7wI2J14?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+<h2>Enviro City <i>(late 2015 - 2016)</i></h2>
+<h4>After seeing that Wrightbus had just re-updated their main bus, Alexander Dennis decided they needed to do the same!  Just like with Wrightbus this is just one year after their last major product launch, the new Enviro City comes just a year after the all new Enviro was released. The rivalry is on between Alexander Dennis and Wrightbus, both redesigning their buses to out compete each other!</h4>
+<h4>Alexander Dennis have copied some of the design from Boris's Bus on their new Enviro City.  The Enviro city has a Boris style front window on the upper deck as well as having a window running along the staircase.  As well as this Alexander Dennis have made weight saving improvements and redesigned headlights.</h4>
+<h4>The Enviro City looks awesome and is by far the best new bus in London.  It sounds identical to the regular new Enviro and is fast and efficent.  It is by far the fastest Euro 6 bus in the UK, outperforming all other new buses.</h4>
+<div class="qwerty">Date: late 2015 - 2016<br />Max Speed: 60mph<br />Max Acceleration: 4.5 mph/second<br />System: BAE<br />Number in service: Being introduced</div>
+<IMG alt="" hspace=0 src="90.jpg" /><br />
+<IMG alt="" hspace=0 src="91.jpg" /><br />
+<IMG alt="" hspace=0 src="92.jpg" /><br />
+<IMG alt="" hspace=0 src="93.jpg" /><br />
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/MZWS3xmmK_o?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+
+<h2>MCV EvoSeti Volvo crap <i>(2016)</i></h2>
+<h4>As well as all the new inovation, you still get the same old crap.  The pathetic horrible nasty Volvo fake hybrid system is selling in its thousands.  I have no idea why.  It isn't a hybrid system, it is just an electric motor boost for a normal bus, except it isn't a normal bus as it has a stupid single clutch gearbox.</h4>
+<h4>A new bus has been designed by MCV.  It looks quite nice, although not as good as Wrightbus or AlexanderDennis.  On the inside it is nicely designed with large windows.  But there is nothing really that stands out about this bus.</h4>
+<div class="qwerty">Date: 2016<br />Max Speed: 55mph<br />Max Acceleration: 4 mph/second (but cuts out on gear-changes)<br />System: Volvo<br />Number in service: A couple of major routes use these buses</div>
+<IMG alt="" hspace=0 src="105.jpg" /><br />
+<IMG alt="" hspace=0 src="106.jpg" /><br />
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/A2pfZIXW6hg?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+<h2>Son of Boris <i>(2016)</i></h2>
+<h4>The Son of Boris is a wrightbus Volvo hybrid with the styling of a Boris bus.  These buses were manufactured by Wrightbus after Sadiq Khan cut funding for the Boris bus as they were a complete waste of money.</h4>
+<h4>There are 2 versions of the Son of Boris.  The first 4 buses are regular Volvo B5LHs and run in north london around the harrow area.  There is a second batch of 2 buses that run on the 37 route (Peckham to Putney) that are on a plug in range extended electric hybrid version of the volvo hybrid system which has extra batteries.  But despite this there are no charging points at the ends of the route, which means the range extended batteries are never used.</h4>
+<h4>Pictured below is the range extended version that has a cramped interiour on the lower deck, due to it having a larger engine bay due to the batteries, plus additional batteries above the front wheels.</h4>
+<div class="qwerty">Date: 2016<br />Max Speed: 55mph<br />Max Acceleration: 4 mph/second (but cuts out on gear-changes)<br />System: Volvo<br />Number in service: A couple of major routes use these buses</div>
+<IMG alt="" hspace=0 src="vh8.jpg" /><br />
+<IMG alt="" hspace=0 src="vh6.jpg" /><br />
+<IMG alt="" hspace=0 src="vh7.jpg" /><br />
+<IMG alt="" hspace=0 src="vh9.jpg" /><br />
+<IMG alt="" hspace=0 src="vh10.jpg" /><br />
+<IMG alt="" hspace=0 src="vh11.jpg" /><br />
+<IMG alt="" hspace=0 src="vh12.jpg" /><br />
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/lJhToPXjh-8?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+<h2>BCI Tri-bus prototype <i>(2018)</i></h2>
+<h4>This is London's first tri-axle bus.  It is from a chinese company and has a weird interiour.  It has very odd seats and the entire thing is very odd.</h4>
+<h4>It is the first bus in London to use the Vantage hybrid system.  It seems to function the same way that the BAE does (almost as much to say it is a clone of the BAE).</h4>
+<div class="qwerty">Date: 2018<br />Max Speed: 40mph<br />Max Acceleration: 3 mph/second<br />System: Vantage<br />Number in service: 1</div>
+<IMG alt="" hspace=0 src="132.jpg" /><br />
+<IMG alt="" hspace=0 src="133.jpg" /><br />
+<IMG alt="" hspace=0 src="134.jpg" /><br />
+<IMG alt="" hspace=0 src="135.jpg" /><br />
+<iframe width="1024" height="610" src="https://www.youtube.com/embed/PMUNzWkaDRU?rel=0&amp;showinfo=0" frameborder="0" allowfullscreen></iframe>
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+
+<h2>Wrightbus StreetDeck <i>(2018)</i></h2>
+<h4>Wrightbus are now wanting to get into manufacturing entire buses, instead of buying in chassis.  Their StreetDecks are as bad as their StreetLites.  Wrightbus are simply not very good at building their own chassis.  These StreetDecks are very slow and under powered.</h4>
+<h4>There were 2 StreetDeck prototypes in London in 2014 with series 2.5 bodywork.  These were not hybrids. <a target="_blank" href="https://www.youtube.com/watch?v=BoWCwOivSd0">See a video of them</a>.</h4>
+<h4>In 2018 loads of new StreetDecks started to be bought with series 3 bodywork.  As london requires all new buses to be hybrids, these new StreetDecks are "Mico Hybrids".  I have a lot of doubts as to how hybrid these buses actually are.</h4>
+<div class="qwerty">Date: 2018<br />Max Speed: 40mph<br />Max Acceleration: 3 mph/second<br />System: Micro Hybrid<br />Number in service: loads being brought</div>
+<IMG alt="" hspace=0 src="128.jpg" /><br />
+<IMG alt="" hspace=0 src="129.jpg" /><br />
+<br /><img src="fr.BMP" width="100%" height="12" /><br />
+
+
+
+
+
+
+<h2>THE END</h2>
+<h4>The London hybrid bus trials are now over.  So I guess this is now the end of the evolution of the hybrid bus.  The winners are the Enviro 400 H BAE and the Volvo B5LH i-shit (on Wrightbus series 3 and MCV EvoSeti bodies).  From 2016 - 2019 almost every new double deck bus entering service in London is one of the two, but not any more, the electric bus trials have just completed.  It feels strange to think that only 10 years ago new hybrid buses seemed like the furure, but now they already seem old fashioned as the new fully electric buses come out.  New electric buses are arriving fast with the intention of making all buses in zone 1 zero emmisions.</h4>
+<a class="aaa" HREF="electric.html">See the electric bus trials in London</a><br />
+
+
+<br /><hr /><br />
+<h3>Further reading...</h3>
+<a class="aaa" HREF="https://beno.uk/bus">See more of my bus guides</a><br />
+<a class="aaa" HREF="https://beno.uk/lookup">Find out the current location of a London bus</a><br />
+<a class="aaa" HREF="https://beno.uk">Go to the BENO homepage</a><br />
+<br /><hr /><br />
+<h4>All images (C) Beno - All Rights Reserved. (Unless stated otherwise)</h4>
+<br /><br /></div></body></html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<HTML><HEAD><title>Guide to Thames Clippers</title> 
+<meta name="keywords" content="bus photo" /> 
+<meta name="description" content="My photos of buses" /> 
+<meta name="Author" content="BENO" /> 
+<META NAME="robots" CONTENT="index, follow" /> 
+<META NAME="rating" CONTENT="general" /> 
+<link rel="stylesheet" href="https://beno.uk/main.css" type="text/css" />
+<style>
+
+div.qwerty
+{
+border:1px solid black;
+margin-left: 8px;
+margin-bottom: 4px;
+background: #FFFFFF;
+width:250px;
+font-size:12px;
+}
+div.qwertybig
+{
+border:1px solid black;
+margin-left: 8px;
+margin-bottom: 4px;
+background: #FFFFFF;
+width:480px;
+font-size:12px;
+}
+
+</style>
+<script type="text/javascript">
+
+  ;
+
+  ;
+
+</script>
+<script type="text/javascript">
+
+  ;
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'https://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+})();
+
+requests = 0;sdlfhsdjlfdjlg = 0;mrdebugmode = false  // if you want to change the start up function at a later date, you still need to set these 4 vars ate the very start
+
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// THE STARTUP FUNCTION - this makes a first request from the url inputs
+////////////////////////////////////////////////////////
+function newdiv(){
+divnumber++
+var btnaabbaabb=document.createElement("div")
+btnaabbaabb.setAttribute('id', ('div' + divnumber))
+var btnaabbaabbt=document.createTextNode('LOADING...')
+btnaabbaabb.appendChild(btnaabbaabbt)
+document.getElementById("middlediv").appendChild(btnaabbaabb)
+}
+function checkEnter(event)
+{
+    if (event.keyCode == 13) 
+   {
+       setTimeout('newdiv();golookup(document.getElementById("fghjghjfhgk").value,("div" + divnumber));document.getElementById("fghjghjfhgk").value = ""',32)
+       return false;
+    }
+}
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// MAKE REQUEST             to make a request at any time just use this code - golookup(numberplate,output_div)
+////////////////////////////////////////////////////////
+function golookup(lookuptext,divydiva){
+if (sdlfhsdjlfdjlg == 0){ // is not alread in a request
+sdlfhsdjlfdjlg = 1 // stop new requests
+document.getElementById(divydiva).innerHTML = 'LOADING...'
+divydiv = divydiva // set var of div to output
+lookuptextqqqqqq = lookuptext.replace(" ", "") // remove spaces from reg
+lookuptextqqqa = lookuptextqqqqqq.replace("%20", "") // remove url spaces from reg
+lookuptextqqq = lookuptextqqqa.toUpperCase() // to upper case
+window["mrdiv" + divydiv] = lookuptextqqq // remember the reg for a dive (to update data later on)
+innumplate = lookuptextqqq.split(",") // array of commar separated number plates
+qq = 1 // temp var will go to 0 if number plate is not valid
+q = 0
+while (q < innumplate.length){ // while loop test number plates
+if (((innumplate[q].length) > 7) || !(/^\w+$/i.test(innumplate[q]))){ // test that all number plates are valid
+qq = 0
+}
+q++
+}
+if (qq == 1){
+golookupa() // continue if valid
+}else{
+alert("Invalid numberplate")
+sdlfhsdjlfdjlg = 0
+}}else{
+alert("one request at a time")
+}}
+function golookupa(){ // THIS FUNCTION SENDS THE REQUEST
+    lookupinput = ("https://beno.uk/lookup/buslookup.php" + "?" + lookuptextqqq)
+    requests++
+    xmlHttp = null
+    xmlHttp = new XMLHttpRequest()
+    xmlHttp.onreadystatechange = aaProcessRequest
+//	xmlHttp.setRequestHeader('Cache-Control', 'no-cache')
+    xmlHttp.open( "POST", lookupinput, true )
+    xmlHttp.send( null )
+}
+function aaProcessRequest(){ // THIS FUNCTION IS THE RESPONSE FROM THE REQUEST
+if ((xmlHttp.readyState==4) && (xmlHttp.status==200)){
+if (sdlfhsdjlfdjlg == 1){
+sdlfhsdjlfdjlg = 2
+lookupoutput = xmlHttp.responseText
+if (lookupoutput == "Not found"){
+alert("FAIL")
+}else{
+displayinfomoomoo()
+}}}else{
+/////////////////////////
+/*
+if (sdlfhsdjlfdjlg == 1){  /////////// temp test to be deleted INPORTANT
+sdlfhsdjlfdjlg = 2
+lookupoutput = '[4,"1.0",1366232256654]\n[1,"Dalston Junction","50595","STBC","G",51.546203,-0.073304,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233578000]\n[1,"Essex Road / Marquess Road","75426","STBR","CG",51.545583,-0.087652,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366234036000]\n[1,"Royal Oak Road","52658","STBC","Z",51.546109,-0.061611,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233405000]\n[1,"Sadler\'s Wells Theatre","54519","STBC","UB",51.529202,-0.106144,"38","Hackney Central","Mare Street","LT61BHT",1366302774000]\n[1,"Mount Pleasant","71624","STBC","CF",51.524023,-0.111217,"38","Hackney Central","Mare Street","LT61BHT",1366302593000]'
+displayinfomoomoo()
+}
+*/
+/////////////////////////
+}}
+
+function displayinfomoomoo(){
+if (mrdebugmode){
+document.getElementById(divydiv).innerHTML = lookupoutput
+alert("debug mode")
+}
+var showItIt = lookupoutput.split("\n")
+var stupidvar = eval(showItIt[0])
+var tickytimey = timelookup(stupidvar[2])
+var showIt = new Array()
+zz = 1
+while (zz < showItIt.length){
+showIt[zz - 1] = eval(showItIt[zz])
+zz++
+}
+showIt.sort(function(a, b) {
+    var x = a[11];
+    var y = b[11];
+    return x - y;
+});
+bigcode = ""
+qw = 0
+while (qw < innumplate.length){ // while loop test number plates
+////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////// THIS IS WHERE THE TEXET IS ADDED
+////////////////////////////////////////////////////////////////////////////////
+
+// start text
+bigcode += ("<div ><div style=\"font-size:20px;padding:2px;\">" + returnboat(innumplate[qw]) + "</div><table><tr><td style=\"vertical-align:middle;\"><div style=\"font-size:16px;\">")
+
+
+
+
+busfoundyay = false
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// bus first location text (if found)
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + returnboat(innumplate[qw]) + "\">" + returnboat(innumplate[qw]) + "</a> is currently at <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a>, and is on route <a target=\"_blank\" href=\"https://en.wikipedia.org/wiki/London_Buses_route_" + showIt[jj][7] + "\">" + showIt[jj][7] + "</a>, and is heading towards " + showIt[jj][8] + " / " + showIt[jj][9] + ".</div><div style=\"font-size:10px;padding:4px;\">Here are the live estimated times that it will reach the following stops..... ")
+busfoundyay = true
+jj = 3000000
+}
+jj++
+}
+
+if (busfoundyay){
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// time table text (if found)
+bigcode += (timelookup(showIt[jj][11]) + " - <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a>, ")
+}
+jj++
+}
+// end text (if found)
+bigcode += "</div></td></tr></table></div><hr />"
+
+}else{
+// text if not found
+
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + returnboat(innumplate[qw]) + "\">" + returnboat(innumplate[qw]) + "</a> is currently not in service.</div></td></tr></table></div><hr />")
+}
+qw++
+}
+bigcode += ("<div style=\"font-size:10px\">lookup requested at " + tickytimey + " <a href=\"javascript:void(0)\" onclick=\'document.getElementById(\"" + divydiv + "\").innerHTML = \"LOADING...\";golookup(eval(\"mrdiv\" + \"" + divydiv + "\"),\"" + divydiv + "\")\'>CLICK HERE TO REFRESH</a>. Data provided by Transport for London.</div>")
+document.getElementById(divydiv).innerHTML = bigcode
+sdlfhsdjlfdjlg = 0
+}
+function timelookup(unix_timestamp){
+var date = new Date(unix_timestamp);
+var hours = date.getHours();
+var minutes = date.getMinutes();
+if (minutes < 10){
+var formattedTime = (hours + ':0' + minutes);
+}else{
+var formattedTime = (hours + ':' + minutes);
+}
+return(formattedTime)
+}
+//////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////// REPLACE BOAT NUMBER WITH WORD OTHERWISE RETURNS INPUT
+//////////////////////////////////////////////////////////
+function returnboat(fasdfsdkbgk){
+var asnjkfhdskfhak = fasdfsdkbgk
+if (fasdfsdkbgk == "1"){
+asnjkfhdskfhak = "Sun Clipper"
+}
+if (fasdfsdkbgk == "2"){
+asnjkfhdskfhak = "Moon Clipper"
+}
+if (fasdfsdkbgk == "3"){
+asnjkfhdskfhak = "Sky Clipper"
+}
+if (fasdfsdkbgk == "4"){
+asnjkfhdskfhak = "Storm Clipper"
+}
+if (fasdfsdkbgk == "5"){
+asnjkfhdskfhak = "Star Clipper"
+}
+if (fasdfsdkbgk == "6"){
+asnjkfhdskfhak = "Meteor Clipper"
+}
+if (fasdfsdkbgk == "7"){
+asnjkfhdskfhak = "Cyclone Clipper"
+}
+if (fasdfsdkbgk == "8"){
+asnjkfhdskfhak = "Typhoon Clipper"
+}
+if (fasdfsdkbgk == "9"){
+asnjkfhdskfhak = "Tornado Clipper"
+}
+if (fasdfsdkbgk == "10"){
+asnjkfhdskfhak = "Monsoon Clipper"
+}
+if (fasdfsdkbgk == "11"){
+asnjkfhdskfhak = "Aurora Clipper"
+}
+if (fasdfsdkbgk == "12"){
+asnjkfhdskfhak = "Hurricane Clipper"
+}
+if (fasdfsdkbgk == "13"){
+asnjkfhdskfhak = "Twin Star"
+}
+return(asnjkfhdskfhak)
+}
+</script>
+</head>
+<BODY>
+<div class="left"><iframe src="https://beno.uk/side.html"></iframe></div><div class="main">
+	
+<h1>Guide to Thames Clippers</h1>
+<h4>Thames Clippers is an awesome high speed boat service in London, which is ran like a bus service. This is nothing like the usual dreary ferry services. Thames Clippers don't hang around, they are fast and wiz between stops like a bus.</h4>
+<h4>The main Thames Clippers route goes from London eye to the O2. They also run a few other routes... The Tate to Tate service which goes between Tate Modern to Tate Britain. The O2 express runs a non stop service to the O2 on event nights. and they also run a ferry between Canary Wharf and the Hilton.</h4>
+<h4>In London, as well as the Thames Clippers, there are also many different companies offering boat rides in London, but they are all totally crap in comparison to Thames Clippers. These other companies boat's are painfully slow and are very dull. What annoys me is that these other companies advertise their "Cruises", and people who are new to London's boat services often go on them (like I did many years ago). Then when on one of these slow boats, a Thames Clippers overtakes, and its at that point you realise that you have just wasted your money on a stupid slow boat, when you should have gone on Thames Clippers instead. To be honest, Thames Clippers are the only boats worth going on in London. (and no, I haven't been paid by them to write this!). Just so that this page doesn't sound too bias, I best mention a bad point about Thames Clippers, which is that while most of their staff are nice, there are a few staff who are too bossy, they like to be in control and organise everybody too much.</h4>
+<h4>Thames Clippers started in 1999, and today they have 13 boats. In 2008 the old fashioned Port of London Authority didn't like high speed boats, and they introduced a stupid 13.8mph speed limit in central London. The speed limit starts half a mile down stream of Tower Bridge. (this means the boats now only go at a proper speed once they have left the tourist area of central London).</h4>
+<IMG alt="" hspace=0 src="0.png"><br />
+<br /><img src="fr.BMP" width="100%" height="12"><br />
+
+
+<h2>FBM Hydrocat</h2>
+<h4>These 3 boats (Storm, Sky and Star Clippers) were built in the early 1990s by FBM Marine on the Isle of Wight. They were acquired by Thames Clippers in 1999, and were Thames Clippers first boats.</h4>
+<h4>These boats are slower than the others, and today they are not used very much. They are often used on the Tate to Tate route, and only used on the main route in busy periods.</h4>
+<div class="qwerty">Date: 1991 (acquired: 1999)<br />Max Speed: 28mph<br />Max Acceleration: 2 mph/second<br />Number in service: 3</div>
+<IMG alt="" hspace=0 src="1.jpg"><br />
+<IMG alt="" hspace=0 src="2.jpg"><br />
+<IMG alt="" hspace=0 src="3.jpg"><br />
+<IMG alt="" hspace=0 src="4.jpg"><br />
+<IMG alt="" hspace=0 src="5.jpg"><br />
+<IMG alt="" hspace=0 src="6.jpg"><br />
+<br /><div id="d5" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('3,4,5','d5')">CLICK HERE TO FIND OUT THE LOCATION OF THE FBM HYDROCATS</a></div>
+<br /><img src="fr.BMP" width="100%" height="12"><br />
+
+
+<h2>River Runner 200 Mark 2 Prototype</h2>
+<h4>This boat (Hurricane Clipper) was built in 2001 by NQEA in Australia, and was the first of the modern clippers.</h4>
+<h4>This boat is very nice, and is very fast. It was originally painted in a spotty livery by Damien Hirst, as the idea was that it would run on the Tate to Tate route, but this high speed boat was pretty much wasted on that route, as the entire route is within the 13mph speed limit zone. (so most of the time it runs on the main route). This boat has since been repainted.</h4>
+<div class="qwerty">Date: 2001<br />Max Speed: 32mph<br />Max Acceleration: 3 mph/second<br />Number in service: 1</div>
+<IMG alt="" hspace=0 src="7.jpg"><br />
+<br /><div id="d4" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('12','d4')">CLICK HERE TO FIND OUT THE LOCATION OF THE RIVER RUNNER 200 MK2 PROTOTYPE</a></div>
+<br /><img src="fr.BMP" width="100%" height="12"><br />
+
+
+<h2>River Runner 150</h2>
+<h4>These 2 boats (Sun and Moon Clippers) were built in 2001 by NQEA in Australia. They originally ran in Belfast, and were brought by Thames Clippers in 2005.</h4>
+<h4>These boats are slightly smaller and slower than the River Runner 200s, but are larger than the Hydrocats</h4>
+<div class="qwerty">Date: 2001 (acquired: 2005)<br />Max Speed: 29mph<br />Max Acceleration: 2.5 mph/second<br />Number in service: 2</div>
+<IMG alt="" hspace=0 src="8.jpg"><br />
+<IMG alt="" hspace=0 src="9.jpg"><br />
+<IMG alt="" hspace=0 src="10.jpg"><br />
+<IMG alt="" hspace=0 src="11.jpg"><br />
+<br /><div id="d3" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('1,2','d3')">CLICK HERE TO FIND OUT THE LOCATION OF THE RIVER RUNNER 150s</a></div>
+<br /><img src="fr.BMP" width="100%" height="12"><br />
+
+
+<h2>River Runner 200 Mark 2B</h2>
+<h4>These 6 boats (Monsoon, Cyclone, Tornado, Typhoon, Meteor and Aurora Clippers) were built in 2007 by NQEA in Australia. They are almost identical to the River Runner 200 Mark 2. These are very nice and go 32mph.</h4>
+<div class="qwerty">Date: 2007<br />Max Speed: 32mph<br />Max Acceleration: 3 mph/second<br />Number in service: 6</div>
+<IMG alt="" hspace=0 src="12.jpg"><br />
+<IMG alt="" hspace=0 src="13.jpg"><br />
+<IMG alt="" hspace=0 src="14.jpg"><br />
+<IMG alt="" hspace=0 src="15.jpg"><br />
+<IMG alt="" hspace=0 src="16.jpg"><br />
+<iframe width="480" height="360" src="https://www.youtube.com/embed/rK-9YaD3Gec?rel=0" frameborder="0" allowfullscreen></iframe>
+<iframe width="480" height="360" src="https://www.youtube.com/embed/M4wu49VGewo?rel=0" frameborder="0" allowfullscreen></iframe>
+<br /><div id="d2" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('10,7,9,8,6,11','d2')">CLICK HERE TO FIND OUT THE LOCATION OF THE RIVER RUNNER 200 MK2Bs</a></div>
+<br /><img src="fr.BMP" width="100%" height="12"><br />
+
+
+<h2>Hilton Ferry</h2>
+<h4>This is a bog standard slow boat. This boat runs the Hilton shuttle between Canary Wharf and the Hilton. The only thing that is interesting about this boat is the way its like a little branch line next to the main high speed route.</h4>
+<div class="qwerty">Date: 1976 (acquired: 2004)<br />Max Speed: 8mph<br />Max Acceleration: 1 mph/second<br />Number in service: 1</div>
+<IMG alt="" hspace=0 src="17.jpg"><br />
+<IMG alt="" hspace=0 src="18.jpg"><br />
+<IMG alt="" hspace=0 src="19.jpg"><br />
+<br /><div id="d1" style="width:900px;padding:8px;margin:8px;-moz-border-radius: 12px;-webkit-border-radius: 12px;border-radius: 12px;-moz-box-shadow: 0px 0px 8px #000000;-webkit-box-shadow: 0px 0px 8px #000000;box-shadow: 0px 0px 8px #000000;background-image: -moz-linear-gradient(top, #ffffff, #cccccc);background-image: -ms-linear-gradient(top, #ffffff, #cccccc);background-image: -o-linear-gradient(top, #ffffff, #cccccc);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#cccccc));background-image: -webkit-linear-gradient(top, #ffffff, #cccccc);background-image: linear-gradient(top, #ffffff, #cccccc);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;"><a href="javascript:void(0)" onclick="golookup('13','d1')">CLICK HERE TO FIND OUT THE LOCATION OF TWINSTAR</a></div>
+<br /><img src="fr.BMP" width="100%" height="12"><br />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br /><br /><br /><br />
+<h3>THE END</h3>
+<h4>I hope you have enjoyed reading this guide!</h4>
+<br /><hr /><br />
+<h3>Further reading...</h3>
+<a class="aaa" HREF="https://beno.uk/bus" onClick="return popup(this, 'More bus videos')">See more of my bus pictures</a><br />
+<a class="aaa" HREF="https://beno.uk" onClick="return popup(this, 'More bus videos')">Go to the BENO homepage</a><br />
+<br /><hr /><br />
+<h4>All images (C) Beno - All Rights Reserved. (Unless stated otherwise)</h4>
+
+<br /><br /></div></body></html>

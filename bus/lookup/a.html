@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<HTML><HEAD><title>BENO BUS LOOKUP</title>
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="https://beno.uk/main.css" type="text/css" />
+<style>
+h5 {margin-top:0;margin-bottom:0.6;margin-left:0;margin-right:0;}
+h6 {margin:0;}
+body {margin:0;padding:0;}
+
+</style>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyClNI3OQRERhdUJB9VogiWQoNSE0bknw9Y&sensor=false" ></script>
+<script type="text/javascript">
+  ;
+  ;
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// THE STARTUP FUNCTION - this makes a first request from the url inputs
+////////////////////////////////////////////////////////
+function wow(){
+requests = 0;sdlfhsdjlfdjlg = 0;mrdebugmode = false  // if you want to change the start up function at a later date, you still need to set these 4 vars ate the very start
+mapProp = {center: new google.maps.LatLng(51.508742,-0.120850),    zoom:10,  gestureHandling: 'greedy',  mapTypeId: google.maps.MapTypeId.ROADMAP,   
+styles:[
+
+
+{"featureType": "transit.station.rail", "elementType": "labels.icon", "stylers": [{"visibility": "off"}]},
+{"featureType": "poi","stylers": [{"visibility": "off"}]},
+{"featureType": "poi.business","stylers": [{"visibility": "off"}]},
+
+
+
+
+  {
+    "featureType": "road",
+    "stylers": [
+      {
+        "saturation": -85
+      }
+    ]
+  },
+  
+  
+  
+  {
+    "featureType": "administrative",
+    "elementType": "labels.text.fill",
+    "stylers": [
+      {
+        "lightness": 50
+      }
+    ]
+  },
+  
+  
+  {
+    "featureType": "road",
+    "elementType": "labels.text.fill",
+    "stylers": [
+      {
+        "saturation": -100
+      },
+      {
+        "lightness": 50
+      }
+    ]
+  },
+  
+  
+  
+  
+
+
+
+
+
+
+
+]}
+map = new google.maps.Map(document.getElementById("mappy"),mapProp);
+var transitLayer = new google.maps.TransitLayer();
+        transitLayer.setMap(map);
+setTimeout("woww()",32)
+}
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// The startup of the program
+////////////////////////////////////////////////////////
+function woww(){
+
+foundabus = 0;pathsload = 0;pathsloaderx = new Array();pathsloadery = new Array();pathsloaderz = new Array();numberofitems = 0;currentitem = 0;autoshowa = false;
+
+
+
+mrname = "Wrightbus 2.5 Streetdeck";thecolor='#FF0000';golookup("LJ09KRU,LJ09KOE,LJ09KOU,LJ09KOH,LJ09KOV,LJ09KOW")
+
+setTimeout('mrname = "AAAAAAAAAAA";thecolor="#0000FF";golookup("SN58EOR,SN58EOS,SN08AAO,LK58CPN,LK58CPO,LK58CPU,LK58CPV,LX58DDJ,LX58DDK,LX58DDL,LX58DDN,LX58DDO")',4000)
+
+
+}
+
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// MAKE REQUEST             to make a request at any time just use this code - golookup(numberplate,output_div)
+////////////////////////////////////////////////////////
+function golookup(lookuptext){
+if (sdlfhsdjlfdjlg == 0){ // is not alread in a request
+zzzzzzzzzzzzzzzzzzzzzzzz = 0
+sdlfhsdjlfdjlg = 1 // stop new requests
+
+
+
+innumplate = lookuptext.split(",") // array of commar separated number plates
+
+
+golookupa() // continue if valid
+}else{
+
+alert("There is already a loookup in progress, please wait for it to finish")
+zzzzzzzzzzzzzzzzzzzzzzzz++
+if (zzzzzzzzzzzzzzzzzzzzzzzz > 2){
+sdlfhsdjlfdjlg = 0
+zzzzzzzzzzzzzzzzzzzzzzzz = 0
+xmlHttp = null
+}}}
+function golookupa(){ // THIS FUNCTION SENDS THE REQUEST
+    lookupinput = ("https://aaa/lookup/a.php" + "?" + innumplate)
+    requests++
+    xmlHttp = null
+    xmlHttp = new XMLHttpRequest()
+    xmlHttp.onreadystatechange = aaProcessRequest
+//	xmlHttp.setRequestHeader('Cache-Control', 'no-cache')
+    xmlHttp.open( "POST", lookupinput, true )
+    xmlHttp.send( null )
+}
+function aaProcessRequest(){ // THIS FUNCTION IS THE RESPONSE FROM THE REQUEST
+if ((xmlHttp.readyState==4) && (xmlHttp.status==200)){
+if (sdlfhsdjlfdjlg == 1){
+sdlfhsdjlfdjlg = 2
+lookupoutput = xmlHttp.responseText
+if (lookupoutput == "Not found"){
+alert("FAIL")
+}else{
+displayinfomoomoo()
+}}}}
+
+function displayinfomoomoo(){
+if (mrdebugmode){
+alert("debug mode")
+}
+var showItIt = lookupoutput.split("\n")
+var stupidvar = eval(showItIt[0])
+var tickytimey = timelookup(stupidvar[2])
+var showIt = new Array()
+zz = 1
+while (zz < showItIt.length){
+showIt[zz - 1] = eval(showItIt[zz])
+zz++
+}
+showIt.sort(function(a, b) {
+    var x = a[9];
+    var y = b[9];
+    return x - y;
+});
+
+
+
+qw = 0
+anybusfoundyay = false
+pathsload = 0
+while (qw < innumplate.length){ // while loop test number plates
+////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////// THIS IS WHERE THE TEXT IS ADDED
+////////////////////////////////////////////////////////////////////////////////
+busfoundyay = false
+
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][8] == innumplate[qw]){
+bigcode = ("<h5><a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + innumplate[qw] + "\">" + innumplate[qw] + "</a></h5><h5>" + mrname + "</h5><h5>" + showIt[jj][6] + " - " + showIt[jj][7] + "</h5>")
+
+busfoundyay = true
+anybusfoundyay = true
+window["uuuu1a" + numberofitems] = showIt[jj][1]
+window["uuuu2a" + numberofitems] = showIt[jj][2]
+window["uuuu3a" + numberofitems] = showIt[jj][3]
+window["uuuu5a" + numberofitems] = showIt[jj][4]
+window["uuuu6a" + numberofitems] = showIt[jj][5]
+window["uuuu7a" + numberofitems] = showIt[jj][6]
+window["uuuu8a" + numberofitems] = showIt[jj][7]
+window["uuuu9a" + numberofitems] = showIt[jj][8]
+numberofitems++
+jj = 3000000
+}
+jj++
+}
+if (busfoundyay){
+
+pathsloadaa = 0
+pathsloaderx[numberofitems - 1] = new Array()
+pathsloadery[numberofitems - 1] = new Array()
+pathsloaderz[numberofitems - 1] = new Array()
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][8] == innumplate[qw]){
+// time table text (if found)
+if (showIt[jj][3] == null){/////////////////////// THERE IS NOW 2 TEXTS DEPENDING ON WHETHER STOP IS NULL
+bigcode += ("<h6>" + timelookup(showIt[jj][9]) + " - " + showIt[jj][1] + "</h6>")
+}else{
+bigcode += ("<h6>" + timelookup(showIt[jj][9]) + " - " + showIt[jj][1] + " (stop " + showIt[jj][3] + ")</h6>")
+}
+pathsloaderx[numberofitems - 1][pathsloadaa] = showIt[jj][4]
+pathsloadery[numberofitems - 1][pathsloadaa] = showIt[jj][5]
+pathsloadaa++
+}
+jj++
+}
+pathsloaderz[numberofitems - 1][0] = bigcode
+pathsloaderz[numberofitems - 1][1] = thecolor
+if (autoshowa){addapath(numberofitems - 1)}
+}
+qw++
+}
+
+
+
+////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////// THE MAP
+////////////////////////////////////////////////////////////////
+if (anybusfoundyay){
+
+
+
+
+
+while (currentitem < numberofitems){
+
+if (foundabus == 0){
+lat_min = eval("uuuu5a" + currentitem)
+lat_max = eval("uuuu5a" + currentitem)
+lng_min = eval("uuuu6a" + currentitem)
+lng_max = eval("uuuu6a" + currentitem)
+}else{
+if (eval("uuuu5a" + currentitem) < lat_min){
+lat_min = eval("uuuu5a" + currentitem)
+}
+if (eval("uuuu5a" + currentitem) > lat_max){
+lat_max = eval("uuuu5a" + currentitem)
+}
+if (eval("uuuu6a" + currentitem) < lng_min){
+lng_min = eval("uuuu6a" + currentitem)
+}
+if (eval("uuuu6a" + currentitem) > lng_max){
+lng_max = eval("uuuu6a" + currentitem)
+}}
+foundabus++
+var icon = {path:"M 0,-11 -7,11 0,6 7,11 Z",
+        fillColor: thecolor,
+        fillOpacity: .6,
+
+        strokeWeight: 0,
+        scale: 1,
+        rotation: eval("uuuu2a" + currentitem)
+    }
+
+
+
+
+
+window["marker" + currentitem]=new google.maps.Marker({
+position: new google.maps.LatLng(eval("uuuu5a" + currentitem),eval("uuuu6a" + currentitem)),icon : icon
+});
+window["marker" + currentitem].setMap(map)
+
+
+
+
+
+
+
+
+
+
+
+window["marker" + currentitem].note = (innumplate[currentitem] + " is currently at " + eval("uuuu1a" + currentitem) + ".<br />It's on the " + eval("uuuu7a" + currentitem) + " to " + eval("uuuu8a" + currentitem) + " / " + eval("uuuu9a" + currentitem) + ".")
+
+
+eval('google.maps.event.addListener(marker' + currentitem + ', "click", function() {if (typeof zzzz != "undefined"){zzzz.close()}zzzz = new google.maps.InfoWindow({content: (pathsloaderz[' + currentitem + '][0])});zzzz.content = this.note;zzzz.open(this.getMap(), this);addapath(' + currentitem + ')})')
+
+
+
+currentitem++
+}
+
+
+
+
+
+
+
+
+
+if (foundabus > 1){
+map.fitBounds(new google.maps.LatLngBounds(
+  new google.maps.LatLng(lat_min, lng_min),
+  new google.maps.LatLng(lat_max, lng_max)
+))
+}else if (foundabus == 1){
+map.setCenter(new google.maps.LatLng(lat_max, lng_max));
+map.setZoom(14);
+}}
+sdlfhsdjlfdjlg = 0
+}
+
+
+
+
+function addapath(anooqqq1){
+
+flightPlanCoordinates = new Array()
+anooqqq2 = 0
+while (anooqqq2 < pathsloaderx[anooqqq1].length){
+flightPlanCoordinates[anooqqq2] = new google.maps.LatLng(pathsloaderx[anooqqq1][anooqqq2],pathsloadery[anooqqq1][anooqqq2])
+anooqqq2++
+}
+flightPath = new google.maps.Polyline({
+    path: flightPlanCoordinates,
+    geodesic: true,
+    strokeColor: pathsloaderz[anooqqq1][1],
+    strokeOpacity: 1.0,
+    strokeWeight: 4
+  });
+flightPath.setMap(map);
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+function timelookup(unix_timestamp){
+var date = new Date(unix_timestamp);
+var hours = date.getHours();
+var minutes = date.getMinutes();
+if (minutes < 10){
+var formattedTime = (hours + ':0' + minutes);
+}else{
+var formattedTime = (hours + ':' + minutes);
+}
+return(formattedTime)
+}
+function size(){
+document.getElementById('mappy').style.width = (window.innerWidth + "px")
+document.getElementById('mappy').style.height = (window.innerHeight + "px")
+}
+
+</script></head><BODY onload="size();wow()" onresize="size()">
+
+<div id="mappy" style="width:600px;height:600px;">fghgf</div>
+
+
+</body></html> 

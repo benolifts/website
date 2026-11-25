@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<HTML><HEAD><title>BENO BUS LOOKUP</title>
+<meta name="robots" content="noindex" />
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyClNI3OQRERhdUJB9VogiWQoNSE0bknw9Y&sensor=false" ></script>
+<script type="text/javascript">
+  ;
+  ;
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// START HERE
+////////////////////////////////////////////////////////
+pathsload = 0;pathsloaderx = new Array();pathsloadery = new Array();
+function wow(){
+requests = 0;modetype = 0;sdlfhsdjlfdjlg = 0;mrdebugmode = false  // if you want to change the start up function at a later date, you still need to set these 4 vars ate the very start
+setTimeout("woww()",32)
+}
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// THE STARTUP FUNCTION - this makes a first request from the url inputs
+////////////////////////////////////////////////////////
+function woww(){
+divnumber = 0;odnr = location.search
+///////////////////////////////////////////////////////////////// NO QUESTIONMARK SIGN (default start div and input end div)
+if ((odnr.indexOf('?')) == -1){
+document.getElementById("startdiv").innerHTML = '<h1>BENO BUS LOOKUP</h1><h3>Welcome to this section of my website where you can find the current location of a London bus!</h3><br />'
+document.getElementById("enddiv").innerHTML = '<h2>Enter a bus numberplate into the box</h2><form><INPUT onkeydown="return checkEnter(event)" TYPE="TEXT" id="fghjghjfhgk" /> <INPUT TYPE="Button" Value="ENTER" onClick=\'newdiv();golookup(document.getElementById("fghjghjfhgk").value,("div" + divnumber));document.getElementById("fghjghjfhgk").value = ""\' /></form><hr /><br /><h3><a href="https://beno.uk/lookup/">CLICK HERE FOR MORE TYPES OF LONDON BUS LIVE INFO</a></h3><br /><br />'
+}else{
+///////////////////////////////////////////////////////////////// THERE IS A QUESTIONMARK SIGN (set end div to loading and start div depending on and sign)
+document.getElementById("enddiv").innerHTML = '<h3><a href="https://beno.uk/lookup/">CLICK HERE FOR MORE TYPES OF LONDON BUS LIVE INFO</a></h3><br /><br />'
+if (((odnr.indexOf('&')) == -1) || (odnr.indexOf('usepicture')) != -1){
+modetype = 1
+document.getElementById("startdiv").innerHTML = '<h1>BENO BUS FINDER</h1><h3>Welcome to this section of my website where you can find the current location of London buses!</h3><br />'
+if ((odnr.indexOf('&')) == -1){
+newdiv();golookup(odnr.substr(1),('div' + divnumber))
+}else{
+newdiv();golookup(odnr.substr(1,odnr.indexOf("&") - 1),('div' + divnumber))
+}
+}else{
+uhfn = odnr.substr(odnr.indexOf("&") + 1)
+if (uhfn == "debug"){
+document.getElementById("startdiv").innerHTML = '<h1>DEBUG MODE</h1><br />'
+mrdebugmode = true
+}
+
+document.getElementById("startdiv").innerHTML = '<h1>BENO BUS FINDER</h1><h3>Welcome to this section of my website where you can find the current location of London buses!</h3><br />'
+
+newdiv();golookup(odnr.substr(1,odnr.indexOf("&") - 1),('div' + divnumber))
+}}}
+///////////////////////////////////////////////////////////////// Here is a function that adds to middlediv
+function newdiv(){
+divnumber++
+var btnaabbaabb=document.createElement("div")
+btnaabbaabb.setAttribute('id', ('div' + divnumber))
+var btnaabbaabbt=document.createTextNode('LOADING...')
+btnaabbaabb.appendChild(btnaabbaabbt)
+document.getElementById("middlediv").appendChild(btnaabbaabb)
+}
+function checkEnter(event)
+{
+    if (event.keyCode == 13) 
+   {
+       setTimeout('newdiv();golookup(document.getElementById("fghjghjfhgk").value,("div" + divnumber));document.getElementById("fghjghjfhgk").value = ""',32)
+       return false;
+    }
+}
+////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////// MAKE REQUEST             to make a request at any time just use this code - golookup(numberplate,output_div)
+////////////////////////////////////////////////////////
+function golookup(lookuptext,divydiva){
+if (sdlfhsdjlfdjlg == 0){ // is not alread in a request
+zzzzzzzzzzzzzzzzzzzzzzzz = 0
+sdlfhsdjlfdjlg = 1 // stop new requests
+divydiv = divydiva // set var of div to output
+lookuptextqqqqqq = lookuptext.replace(" ", "") // remove spaces from reg
+lookuptextqqqa = lookuptextqqqqqq.replace("%20", "") // remove url spaces from reg
+lookuptextqqq = lookuptextqqqa.toUpperCase() // to upper case
+window["mrdiv" + divydiv] = lookuptextqqq // remember the reg for a dive (to update data later on)
+innumplate = lookuptextqqq.split(",") // array of commar separated number plates
+qq = 1 // temp var will go to 0 if number plate is not valid
+q = 0
+while (q < innumplate.length){ // while loop test number plates
+if (((innumplate[q].length) > 7) || !(/^\w+$/i.test(innumplate[q]))){ // test that all number plates are valid
+qq = 0
+}
+q++
+}
+if (qq == 1){
+golookupa() // continue if valid
+}else{
+document.getElementById(divydiv).innerHTML = ""
+alert("Invalid numberplate")
+sdlfhsdjlfdjlg = 0
+}}else{
+document.getElementById(divydiv).innerHTML = ""
+alert("There is already a loookup in progress, please wait for it to finish")
+zzzzzzzzzzzzzzzzzzzzzzzz++
+if (zzzzzzzzzzzzzzzzzzzzzzzz > 2){
+sdlfhsdjlfdjlg = 0
+zzzzzzzzzzzzzzzzzzzzzzzz = 0
+xmlHttp = null
+}}}
+function golookupa(){ // THIS FUNCTION SENDS THE REQUEST
+    lookupinput = ("https://beno.uk/lookup/buslookup.php" + "?" + lookuptextqqq)
+    requests++
+    xmlHttp = null
+    xmlHttp = new XMLHttpRequest()
+    xmlHttp.onreadystatechange = aaProcessRequest
+//	xmlHttp.setRequestHeader('Cache-Control', 'no-cache')
+    xmlHttp.open( "POST", lookupinput, true )
+    xmlHttp.send( null )
+}
+function aaProcessRequest(){ // THIS FUNCTION IS THE RESPONSE FROM THE REQUEST
+if ((xmlHttp.readyState==4) && (xmlHttp.status==200)){
+if (sdlfhsdjlfdjlg == 1){
+sdlfhsdjlfdjlg = 2
+lookupoutput = xmlHttp.responseText
+if (lookupoutput == "Not found"){
+alert("FAIL")
+}else{
+displayinfomoomoo()
+}}}else{
+/////////////////////////
+/*
+if (sdlfhsdjlfdjlg == 1){  /////////// temp test to be deleted INPORTANT
+sdlfhsdjlfdjlg = 2
+lookupoutput = '[4,"1.0",1366232256654]\n[1,"Dalston Junction","50595","STBC","G",51.546203,-0.073304,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233578000]\n[1,"Essex Road / Marquess Road","75426","STBR","CG",51.545583,-0.087652,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366234036000]\n[1,"Royal Oak Road","52658","STBC","Z",51.546109,-0.061611,"38","Victoria","Victoria Bus Station  ","LT12DHT",1366233405000]\n[1,"Sadler\'s Wells Theatre","54519","STBC","UB",51.529202,-0.106144,"38","Hackney Central","Mare Street","LT61BHT",1366302774000]\n[1,"Mount Pleasant","71624","STBC","CF",51.524023,-0.111217,"38","Hackney Central","Mare Street","LT61BHT",1366302593000]'
+displayinfomoomoo()
+}
+*/
+/////////////////////////
+}}
+
+function displayinfomoomoo(){
+if (mrdebugmode){
+document.getElementById(divydiv).innerHTML = lookupoutput
+alert("debug mode")
+}
+var showItIt = lookupoutput.split("\n")
+var stupidvar = eval(showItIt[0])
+var tickytimey = timelookup(stupidvar[2])
+var showIt = new Array()
+zz = 1
+while (zz < showItIt.length){
+showIt[zz - 1] = eval(showItIt[zz])
+zz++
+}
+showIt.sort(function(a, b) {
+    var x = a[11];
+    var y = b[11];
+    return x - y;
+});
+
+///////////////////////////////////////////// SET BACK PIC AND TEXT START
+colcol1 = "ffffff"
+colcol2 = "bbbbbb"
+bigcode = ("<div><br />")
+qw = 0
+anybusfoundyay = false
+pathsload = 0
+while (qw < innumplate.length){ // while loop test number plates
+////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////// THIS IS WHERE THE TEXET IS ADDED
+////////////////////////////////////////////////////////////////////////////////
+
+// start text
+
+
+
+bigcode += ("<div style=\"padding:8px;margin-top:16px;margin-bottom:16px;margin-left:auto;margin-right:auto;width:70%;background-color: #" + colcol2 + ";border: 1px solid #999999;-moz-border-radius: 19px;-webkit-border-radius: 19px;border-radius: 19px;-moz-box-shadow: 0px 0px 9px #000000;-webkit-box-shadow: 0px 0px 9px #000000;box-shadow: 0px 0px 9px #000000;background-image: -moz-linear-gradient(top, #" + colcol1 + ", #" + colcol2 + ");background-image: -ms-linear-gradient(top, #" + colcol1 + ", #" + colcol2 + ");background-image: -o-linear-gradient(top, #" + colcol1 + ", #" + colcol2 + ");background-image: -webkit-gradient(linear, center top, center bottom, from(#" + colcol1 + "), to(#" + colcol2 + "));background-image: -webkit-linear-gradient(top, #" + colcol1 + ", #" + colcol2 + ");background-image: linear-gradient(top, #" + colcol1 + ", #" + colcol2 + ");-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;\"><div style=\"text-align:center;font-size:32px;padding:4px;\">" + returnboat(innumplate[qw]) + "</div><table><tr><td style=\"vertical-align:middle;\">(photos coming soon)</td><td style=\"vertical-align:middle;\"><div style=\"font-size:20px;padding:4px;\">")
+
+
+busfoundyay = false
+window["eawsdfbhfghfdfhfsdfgdui" + qw] = busfoundyay 
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// bus first location text (if found)
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + returnboat(innumplate[qw]) + "\">" + returnboat(innumplate[qw]) + "</a> is currently at <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a>, and is on route <a target=\"_blank\" href=\"https://en.wikipedia.org/wiki/London_Buses_route_" + showIt[jj][7] + "\">" + showIt[jj][7] + "</a>, and is heading towards " + showIt[jj][8] + " / " + showIt[jj][9] + ".</div><div style=\"font-size:10px;padding:4px;\">What follows is the estimated times this bus will reach the following stops.....<br />")
+busfoundyay = true
+anybusfoundyay = true
+window["uuuu1" + qw] = showIt[jj][1]
+window["uuuu2" + qw] = showIt[jj][2]
+window["uuuu3" + qw] = showIt[jj][3]
+window["uuuu4" + qw] = showIt[jj][4]
+window["uuuu5" + qw] = showIt[jj][5]
+window["uuuu6" + qw] = showIt[jj][6]
+window["uuuu7" + qw] = showIt[jj][7]
+window["uuuu8" + qw] = showIt[jj][8]
+window["uuuu9" + qw] = showIt[jj][9]
+
+
+
+window["eawsdfbhfghfdfhfsdfgdui" + qw] = busfoundyay
+
+
+
+jj = 3000000
+}
+jj++
+}
+
+if (busfoundyay){
+pathsload++
+pathsloadaa = 0
+pathsloaderx[pathsload - 1] = new Array()
+pathsloadery[pathsload - 1] = new Array()
+jj = 0
+while (jj < showIt.length){
+if (showIt[jj][10] == innumplate[qw]){
+// time table text (if found)
+if (showIt[jj][4] == null){/////////////////////// THERE IS NOW 2 TEXTS DEPENDING ON WHETHER STOP IS NULL
+bigcode += (timelookup(showIt[jj][11]) + " - <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + "</a><br />")
+}else{
+bigcode += (timelookup(showIt[jj][11]) + " - <a target=\"_blank\" href=\"https://maps.google.com/maps?z=14&t=m&q=loc:" + showIt[jj][5] + "+" + showIt[jj][6] + "\">" + showIt[jj][1] + " (stop " + showIt[jj][4] + ")</a><br />")
+}
+pathsloaderx[pathsload - 1][pathsloadaa] = showIt[jj][5]
+pathsloadery[pathsload - 1][pathsloadaa] = showIt[jj][6]
+pathsloadaa++
+}
+jj++
+}
+// end text (if found)
+bigcode += "</div></td></tr></table></div>"
+
+}else{
+// text if not found
+if (modetype > 0){
+bigcode += ("<a target=\"_blank\" href=\"https://www.flickr.com/search/?q=" + returnboat(innumplate[qw]) + "\">" + returnboat(innumplate[qw]) + "</a> is currently not in service.</div></td></tr></table></div>")
+}else{
+bigcode += (returnboat(innumplate[qw]) + " can not be found (it is either not in service, or is not a valid London bus).</div></td></tr></table></div>")
+}}
+qw++
+}
+
+
+
+if (anybusfoundyay){
+bigcode += ("<div style=\"margin-top:16px;margin-bottom:16px;margin-left:auto;margin-right:auto;width:90%;height:900px;padding:8px;background-color: #dddddd;border: 1px solid #999999;-moz-border-radius: 19px;-webkit-border-radius: 19px;border-radius: 19px;-moz-box-shadow: 0px 0px 9px #000000;-webkit-box-shadow: 0px 0px 9px #000000;box-shadow: 0px 0px 9px #000000;background-image: -moz-linear-gradient(top, #ffffff, #dddddd);background-image: -ms-linear-gradient(top, #ffffff, #dddddd);background-image: -o-linear-gradient(top, #ffffff, #dddddd);background-image: -webkit-gradient(linear, center top, center bottom, from(#ffffff), to(#dddddd));background-image: -webkit-linear-gradient(top, #ffffff, #dddddd);background-image: linear-gradient(top, #ffffff, #dddddd);-moz-background-clip: padding;-webkit-background-clip: padding-box;background-clip: padding-box;\"><div id = \"goog" + divydiv + "\" style=\"width:100%;height:100%;\"></div></div>")
+}
+
+
+
+bigcode += ("<br /></div><div style=\"font-size:10px;padding:16px;\">lookup requested at " + tickytimey + " <a href=\"javascript:void(0)\" onclick=\'document.getElementById(\"" + divydiv + "\").innerHTML = \"LOADING...\";golookup(eval(\"mrdiv\" + \"" + divydiv + "\"),\"" + divydiv + "\")\'>CLICK HERE TO REFRESH</a>. Data provided by Transport for London.</div><hr /><br />")
+
+
+
+document.getElementById(divydiv).innerHTML = bigcode
+
+
+////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////// THE MAP
+////////////////////////////////////////////////////////////////
+if (anybusfoundyay){
+var mapProp = {
+center: new google.maps.LatLng(51.508742,-0.120850),    zoom:10,    mapTypeId: google.maps.MapTypeId.ROADMAP
+}
+var map = new google.maps.Map(document.getElementById("goog" + divydiv),mapProp);
+var info_window = new google.maps.InfoWindow({
+content: ' '
+});
+wq = 0
+foundabus = 0
+while (wq < innumplate.length){
+if (eval("eawsdfbhfghfdfhfsdfgdui" + wq)){
+if (foundabus == 0){
+lat_min = eval("uuuu5" + wq)
+lat_max = eval("uuuu5" + wq)
+lng_min = eval("uuuu6" + wq)
+lng_max = eval("uuuu6" + wq)
+}else{
+if (eval("uuuu5" + wq) < lat_min){
+lat_min = eval("uuuu5" + wq)
+}
+if (eval("uuuu5" + wq) > lat_max){
+lat_max = eval("uuuu5" + wq)
+}
+if (eval("uuuu6" + wq) < lng_min){
+lng_min = eval("uuuu6" + wq)
+}
+if (eval("uuuu6" + wq) > lng_max){
+lng_max = eval("uuuu6" + wq)
+}}
+foundabus++
+var qweuqwi = Math.floor(Math.random()*1000000)
+window["marker" + qweuqwi]=new google.maps.Marker({
+position: new google.maps.LatLng(eval("uuuu5" + wq),eval("uuuu6" + wq)),
+});
+window["marker" + qweuqwi].setMap(map)
+window["marker" + qweuqwi].note = (returnboat(innumplate[wq]) + " is currently at " + eval("uuuu1" + wq) + ".<br />It's on the " + eval("uuuu7" + wq) + " to " + eval("uuuu8" + wq) + " / " + eval("uuuu9" + wq) + ".")
+google.maps.event.addListener(eval("marker" + qweuqwi), 'click', function() {
+info_window.content = this.note
+info_window.open(this.getMap(), this);
+})}
+wq++
+}
+anooqqq1 = 0
+while (anooqqq1 < pathsloaderx.length){
+flightPlanCoordinates = new Array()
+anooqqq2 = 0
+while (anooqqq2 < pathsloaderx[anooqqq1].length){
+flightPlanCoordinates[anooqqq2] = new google.maps.LatLng(pathsloaderx[anooqqq1][anooqqq2],pathsloadery[anooqqq1][anooqqq2])
+anooqqq2++
+}
+flightPath = new google.maps.Polyline({
+    path: flightPlanCoordinates,
+    geodesic: true,
+    strokeColor: '#0000DD',
+    strokeOpacity: 1.0,
+    strokeWeight: 2
+  });
+flightPath.setMap(map);
+anooqqq1++
+}
+if (foundabus > 1){
+map.fitBounds(new google.maps.LatLngBounds(
+  new google.maps.LatLng(lat_min, lng_min),
+  new google.maps.LatLng(lat_max, lng_max)
+))
+}else if (foundabus == 1){
+map.setCenter(new google.maps.LatLng(lat_max, lng_max));
+map.setZoom(14);
+}}
+sdlfhsdjlfdjlg = 0
+}
+function timelookup(unix_timestamp){
+var date = new Date(unix_timestamp);
+var hours = date.getHours();
+var minutes = date.getMinutes();
+if (minutes < 10){
+var formattedTime = (hours + ':0' + minutes);
+}else{
+var formattedTime = (hours + ':' + minutes);
+}
+return(formattedTime)
+}
+//////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////// REPLACE BOAT NUMBER WITH WORD OTHERWISE RETURNS INPUT
+//////////////////////////////////////////////////////////
+function returnboat(fasdfsdkbgk){
+var asnjkfhdskfhak = fasdfsdkbgk
+if (fasdfsdkbgk == "1"){
+asnjkfhdskfhak = "Sun Clipper"
+}
+if (fasdfsdkbgk == "2"){
+asnjkfhdskfhak = "Moon Clipper"
+}
+if (fasdfsdkbgk == "3"){
+asnjkfhdskfhak = "Sky Clipper"
+}
+if (fasdfsdkbgk == "4"){
+asnjkfhdskfhak = "Storm Clipper"
+}
+if (fasdfsdkbgk == "5"){
+asnjkfhdskfhak = "Star Clipper"
+}
+if (fasdfsdkbgk == "6"){
+asnjkfhdskfhak = "Meteor Clipper"
+}
+if (fasdfsdkbgk == "7"){
+asnjkfhdskfhak = "Cyclone Clipper"
+}
+if (fasdfsdkbgk == "8"){
+asnjkfhdskfhak = "Typhoon Clipper"
+}
+if (fasdfsdkbgk == "9"){
+asnjkfhdskfhak = "Tornado Clipper"
+}
+if (fasdfsdkbgk == "10"){
+asnjkfhdskfhak = "Monsoon Clipper"
+}
+if (fasdfsdkbgk == "11"){
+asnjkfhdskfhak = "Aurora Clipper"
+}
+if (fasdfsdkbgk == "12"){
+asnjkfhdskfhak = "Hurricane Clipper"
+}
+if (fasdfsdkbgk == "13"){
+asnjkfhdskfhak = "Twin Star"
+}
+return(asnjkfhdskfhak)
+}
+</script></head><BODY onload="wow()"><div style="font-family:arial;position:absolute;left:0px;overflow:hidden;right:0px;top:0px;margin:0px;padding:0px;">
+<div id="startdiv"><h2>LOADING...</h2></div>
+<hr />
+<div id="middlediv">
+</div><br /><br />
+<div id="enddiv"></div>
+</div></body></html> 
