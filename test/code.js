@@ -10457,6 +10457,18 @@ function buildSwitchSmoothingCurves(
                 distances.push(curveChange);
             }
         }
+
+        for (
+            var blockDistance =
+            (Math.floor(pathStart / blockLimit) + 1) * blockLimit;
+        blockDistance < pathEnd - EPS;
+        blockDistance += blockLimit
+        ) {
+            distances.push(blockDistance);
+        }
+
+
+
         // Give the merge approach enough intermediate positions
         // to distribute the small tangent adjustment smoothly.
         if (mergeApproachStart !== null) {

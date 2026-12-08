@@ -1,4 +1,14 @@
-export { setSoundOptions, startSound, stopSound, getSoundData, startRecording, stopRecording, setRecordingSavedCallback };
+
+export {
+	setSoundOptions,
+	startSound,
+	stopSound,
+	getSoundData,
+	startRecording,
+	stopRecording,
+	setRecordingSavedCallback
+};
+
 
 let soundStarted = false;
 
@@ -9,197 +19,676 @@ let soundOptions = {
 	volume: 1,
 	smoothLength: 5,
 	useInterpolation: true,
-	debug: false
+	debug: false,
+
+	resonance_amount: 10,
+	harmonic: 2.5,
+	half_harmonic: 0.1,
+	double_harmonic: 0.1,
+
+	poles: 1,
+	throttle: 0,
+	winding_volume_multiplier: 0.1
 };
 
 
-let audioCtx = new AudioContext(), gainNode, recordNode, recordingSavedCallback;
+let motorResonance = 0;
 
-/**
- * @param {Object} soundOptions
- */
-function setSoundOptions(newOptions) {
-	for (const key in newOptions) {
-		soundOptions[key] = newOptions[key]
-	}
+let audioCtx = null;
 
-	if (gainNode != null) {
-		gainNode.gain.linearRampToValueAtTime(soundOptions.volume, audioCtx.currentTime + 0.5);
-	}
-}
+let inverterNode = null;
+let gainNode = null;
+let recordNode = null;
+let motorBodyNode = null;
+let bearingNode = null;
+
+let recordingSavedCallback = null;
 
 let soundData = {};
 
-/**
- * @returns {Object}
- */
+
+/* =========================================================
+ * VALUE NORMALISATION
+ * ========================================================= */
+
+function normaliseMotorResonance(value) {
+
+	const f = Number(value);
+
+	if (!Number.isFinite(f) || f <= 0) return 0;
+
+	return Math.min(
+		10000,
+		soundOptions.sampleRate * 0.45,
+		f
+	);
+}
+
+
+function normalisePositiveValue(value, fallback) {
+
+	const number = Number(value);
+
+	if (!Number.isFinite(number) || number <= 0) {
+		return fallback;
+	}
+
+	return number;
+}
+
+
+function normaliseGainValue(value, fallback) {
+
+	const number = Number(value);
+
+	if (!Number.isFinite(number) || number < 0) {
+		return fallback;
+	}
+
+	return number;
+}
+
+
+function normalisePoleCount(value) {
+
+	const number = Number(value);
+
+	if (!Number.isFinite(number) || number <= 0) {
+		return 1;
+	}
+
+	return Math.max(1, Math.round(number));
+}
+
+
+function normaliseThrottleMagnitude(value) {
+
+	const number = Number(value);
+
+	if (!Number.isFinite(number)) {
+		return 0;
+	}
+
+	return Math.min(1, Math.abs(number));
+}
+
+
+/* =========================================================
+ * SEND SETTINGS TO ACTIVE WORKLETS
+ * ========================================================= */
+
+function updateWorkletControls() {
+
+	inverterNode?.port.postMessage({
+		type: "set-harmonics",
+
+		harmonic: soundOptions.harmonic,
+		half_harmonic: soundOptions.half_harmonic,
+		double_harmonic: soundOptions.double_harmonic
+	});
+
+
+	motorBodyNode?.port.postMessage({
+		type: "set-motor-controls",
+
+		resonance_amount: soundOptions.resonance_amount
+	});
+
+
+	motorBodyNode?.port.postMessage({
+		type: "set-pwm-gains",
+
+		harmonic: soundOptions.harmonic,
+		half_harmonic: soundOptions.half_harmonic,
+		double_harmonic: soundOptions.double_harmonic
+	});
+
+
+	/*
+	 * Bearing and winding share the same processor.
+	 * Send all their controls directly to it.
+	 */
+
+	bearingNode?.port.postMessage({
+		type: "set-controls",
+
+		throttle: soundOptions.throttle,
+		poles: soundOptions.poles,
+
+		winding_volume_multiplier:
+		soundOptions.winding_volume_multiplier
+	});
+}
+
+
+/* =========================================================
+ * LIVE SIMULATOR MOTOR SOUND UPDATES
+ * ========================================================= */
+
+function updateLiveMotorSoundControls(data = {}) {
+
+	let changed = false;
+
+	if (data.throttle != null) {
+
+		soundOptions.throttle =
+		normaliseThrottleMagnitude(data.throttle);
+
+		changed = true;
+	}
+
+	if (data.poles != null) {
+
+		soundOptions.poles =
+		normalisePoleCount(data.poles);
+
+		changed = true;
+	}
+
+	if (data.winding_volume_multiplier != null) {
+
+		soundOptions.winding_volume_multiplier =
+		normaliseGainValue(
+			data.winding_volume_multiplier,
+			soundOptions.winding_volume_multiplier
+		);
+
+		changed = true;
+	}
+
+	if (changed) {
+		updateWorkletControls();
+	}
+}
+
+
+/* =========================================================
+ * SET SOUND OPTIONS
+ * ========================================================= */
+
+function setSoundOptions(newOptions = {}) {
+
+	for (const key in newOptions) {
+
+		if (key === "resonance") {
+
+			motorResonance = normaliseMotorResonance(
+				newOptions[key]
+			);
+
+			motorBodyNode?.port.postMessage({
+				type: "set-resonance",
+				value: motorResonance
+			});
+
+		} else if (key === "resonance_amount") {
+
+			soundOptions.resonance_amount =
+			normalisePositiveValue(
+				newOptions[key],
+				10
+			);
+
+		} else if (key === "harmonic") {
+
+			soundOptions.harmonic =
+			normaliseGainValue(
+				newOptions[key],
+				2.5
+			);
+
+		} else if (key === "half_harmonic") {
+
+			soundOptions.half_harmonic =
+			normaliseGainValue(
+				newOptions[key],
+				0.1
+			);
+
+		} else if (key === "double_harmonic") {
+
+			soundOptions.double_harmonic =
+			normaliseGainValue(
+				newOptions[key],
+				0.1
+			);
+
+		} else if (key === "poles") {
+
+			soundOptions.poles =
+			normalisePoleCount(newOptions[key]);
+
+		} else if (key === "throttle") {
+
+			soundOptions.throttle =
+			normaliseThrottleMagnitude(newOptions[key]);
+
+		} else if (key === "winding_volume_multiplier") {
+
+			soundOptions.winding_volume_multiplier =
+			normaliseGainValue(
+				newOptions[key],
+				0.1
+			);
+
+		} else {
+
+			soundOptions[key] = newOptions[key];
+		}
+	}
+
+	updateWorkletControls();
+
+	if (gainNode && audioCtx && audioCtx.state !== "closed") {
+
+		gainNode.gain.linearRampToValueAtTime(
+			soundOptions.volume,
+			audioCtx.currentTime + 0.5
+		);
+	}
+}
+
+
+/* =========================================================
+ * SOUND DATA
+ * ========================================================= */
+
 function getSoundData() {
+
 	let pulsingFrequency = soundData.PWMfreq ?? 0;
-	if (soundData.pulsingMethod == "SYNC") pulsingFrequency = soundData.pulsePattern * 2 * soundData.sineFreq;
+
+	if (soundData.pulsingMethod === "SYNC") {
+
+		pulsingFrequency =
+		soundData.pulsePattern * 2 * soundData.sineFreq;
+	}
+
 	return {
 		pulsingFrequency,
 		mode: soundData.pulsePattern ?? "OFF",
 		sineFrequency: soundData.sineFreq,
 		PWMfreqTime: soundData.PWMfreqTime,
-		soundOptions
-	}
+
+		soundOptions: {
+			...soundOptions,
+			resonance: motorResonance
+		}
+	};
 }
 
+
+/* =========================================================
+ * RECORDING
+ * ========================================================= */
+
 function startRecording() {
-	if (recordNode == null) {
-		throw "recordNode is null. Was the sound sucessfully started?";
+
+	if (!recordNode) {
+		throw new Error("Sound has not been started.");
 	}
 
 	soundOptions.recording = true;
 
-	recordNode.port.postMessage({ record: true });
+	recordNode.port.postMessage({
+		record: true
+	});
 }
+
 
 function stopRecording() {
+
+	if (!recordNode) return;
+
 	soundOptions.recording = false;
 
-	recordNode.port.postMessage({ record: false, saveRecording: true });
+	recordNode.port.postMessage({
+		record: false,
+		saveRecording: true
+	});
 }
 
-/**
- * 
- * @param {Function} callback 
- */
+
 function setRecordingSavedCallback(callback) {
+
 	recordingSavedCallback = callback;
 }
 
-/** Credit: https://gist.github.com/Daninet/22edc59cf2aee0b9a90c18e553e49297
- * @param {Number} sampleRate 
- * @param {Float32Array[]} channelBuffers
-*/
-function audioBufferToWav(sampleRate, channelBuffers) {
-	const totalSamples = channelBuffers[0].length * channelBuffers.length;
 
-	const buffer = new ArrayBuffer(44 + totalSamples * 2);
+/* =========================================================
+ * WAV ENCODING
+ * ========================================================= */
+
+function audioBufferToWav(sampleRate, channelBuffers) {
+
+	const channels = channelBuffers.length;
+	const samples = channelBuffers[0].length;
+
+	const buffer = new ArrayBuffer(
+		44 + samples * channels * 2
+	);
+
 	const view = new DataView(buffer);
 
-	const writeString = (view, offset, string) => {
-		for (let i = 0; i < string.length; i++) {
-		view.setUint8(offset + i, string.charCodeAt(i));
+	const writeString = (offset, value) => {
+
+		for (let i = 0; i < value.length; i++) {
+
+			view.setUint8(
+				offset + i,
+				 value.charCodeAt(i)
+			);
 		}
 	};
 
-	/* RIFF identifier */
-	writeString(view, 0, "RIFF");
-	/* RIFF chunk length */
-	view.setUint32(4, 36 + totalSamples * 2, true);
-	/* RIFF type */
-	writeString(view, 8, "WAVE");
-	/* format chunk identifier */
-	writeString(view, 12, "fmt ");
-	/* format chunk length */
-	view.setUint32(16, 16, true);
-	/* sample format (raw) */
-	view.setUint16(20, 1, true);
-	/* channel count */
-	view.setUint16(22, channelBuffers.length, true);
-	/* sample rate */
-	view.setUint32(24, sampleRate, true);
-	/* byte rate (sample rate * block align) */
-	view.setUint32(28, sampleRate * 4, true);
-	/* block align (channel count * bytes per sample) */
-	view.setUint16(32, channelBuffers.length * 2, true);
-	/* bits per sample */
-	view.setUint16(34, 16, true);
-	/* data chunk identifier */
-	writeString(view, 36, "data");
-	/* data chunk length */
-	view.setUint32(40, totalSamples * 2, true);
+	writeString(0, "RIFF");
+	view.setUint32(4, 36 + samples * channels * 2, true);
+	writeString(8, "WAVE");
+	writeString(12, "fmt ");
 
-	// floatTo16BitPCM
+	view.setUint32(16, 16, true);
+	view.setUint16(20, 1, true);
+	view.setUint16(22, channels, true);
+	view.setUint32(24, sampleRate, true);
+	view.setUint32(28, sampleRate * channels * 2, true);
+	view.setUint16(32, channels * 2, true);
+	view.setUint16(34, 16, true);
+
+	writeString(36, "data");
+	view.setUint32(40, samples * channels * 2, true);
+
 	let offset = 44;
-	for (let i = 0; i < channelBuffers[0].length; i++) {
-		for (let channel = 0; channel < channelBuffers.length; channel++) {
-		const s = Math.max(-1, Math.min(1, channelBuffers[channel][i]));
-		view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-		offset += 2;
+
+	for (let i = 0; i < samples; i++) {
+
+		for (let ch = 0; ch < channels; ch++) {
+
+			const value = Math.max(
+				-1,
+				Math.min(1, channelBuffers[ch][i])
+			);
+
+			view.setInt16(
+				offset,
+				 value < 0 ? value * 32768 : value * 32767,
+				 true
+			);
+
+			offset += 2;
 		}
 	}
 
 	return buffer;
 }
 
+
+/* =========================================================
+ * START SOUND
+ * ========================================================= */
+
 async function startSound() {
-	return new Promise((res, rej) => {
-		if (soundStarted) stopSound();
-		soundStarted = true;
-		const channels = 1;
 
-		audioCtx = new AudioContext({
-			sampleRate: soundOptions.sampleRate,
-			numberOfOutputs: channels
-		});
+	if (soundStarted) {
+		stopSound();
+	}
 
-		audioCtx.audioWorklet.addModule("processor.js")
-			.then(() => {
-				console.log("Started sound")
-				const smoothNode = new AudioWorkletNode(audioCtx, "vf-filter");
-				const speedDistortNode = new AudioWorkletNode(audioCtx, "vf-distort");
-				const noiseNode = new AudioWorkletNode(audioCtx, "vf-generator" + 
-					(soundOptions.singlePhase ? "-single-phase" : ""), { 
-						numberOfInputs: 0, numberOfOutputs: channels,
-						processorOptions: soundOptions
-					});
-				recordNode = new AudioWorkletNode(audioCtx, "vf-record");
-				gainNode = new GainNode(audioCtx);
+	soundStarted = true;
 
-				noiseNode
-					.connect(smoothNode)
-					.connect(speedDistortNode)
-					.connect(gainNode)
-					.connect(recordNode)
-					.connect(audioCtx.destination);
-				
-				noiseNode.port.onmessage = ({ data }) => {
-					soundData = data;
-				};
+	const channels = 1;
 
-				recordNode.port.onmessage = ({ data }) => {
-					const sampleLength = data[0][0].length; 
-
-					let maxLength = 0;
-
-					for (let i = 0; i < data.length; ++i) {
-						maxLength = Math.max(maxLength, data[i].length * sampleLength);
-					}
-
-					const channels = [];
-
-					for (let i = 0; i < data.length; ++i) {
-						channels[i] = new Float32Array(maxLength);
-						let sampleIdx = 0;
-						for (const sample of data[i]) {
-							for (let j = 0; j < sampleLength; ++j) {
-								channels[i][sampleIdx + j] = sample[j];
-							}
-							sampleIdx += sampleLength;
-						}
-					}
-					
-					const blob = new Blob([audioBufferToWav(soundOptions.sampleRate, channels)], { type: "audio/wav"});
-					const url = URL.createObjectURL(blob);
-					
-					console.log("Saved a recording: " + url);
-
-					if (typeof recordingSavedCallback == "function") recordingSavedCallback(url); 
-					else console.error("No callback function set for once a recording is saved.");
-				};
-
-				res((data, deltaTime) => {
-					data.deltaTime = deltaTime;
-					noiseNode.port.postMessage(data);
-				});
-			});
+	const context = new AudioContext({
+		sampleRate: soundOptions.sampleRate,
+		numberOfOutputs: channels
 	});
+
+	audioCtx = context;
+
+	try {
+
+		await context.audioWorklet.addModule("processor.js");
+
+
+		/*
+		 * Inverter generator.
+		 */
+
+		inverterNode = new AudioWorkletNode(
+			context,
+			"vf-generator" +
+			(soundOptions.singlePhase ? "-single-phase" : ""),
+											{
+												numberOfInputs: 0,
+												numberOfOutputs: channels,
+
+												processorOptions: {
+													...soundOptions
+												}
+											}
+		);
+
+
+		const smoothNode = new AudioWorkletNode(
+			context,
+			"vf-filter"
+		);
+
+
+		/*
+		 * Motor resonator.
+		 */
+
+		motorBodyNode = new AudioWorkletNode(
+			context,
+			"vf-motor-body",
+			{
+				numberOfInputs: 1,
+				numberOfOutputs: 1,
+				outputChannelCount: [channels],
+				channelCount: channels,
+				channelCountMode: "explicit",
+
+				processorOptions: {
+					sampleRate: soundOptions.sampleRate,
+					resonance: motorResonance,
+					resonance_amount: soundOptions.resonance_amount,
+					harmonic: soundOptions.harmonic,
+					half_harmonic: soundOptions.half_harmonic,
+					double_harmonic: soundOptions.double_harmonic
+				}
+			}
+		);
+
+
+		/*
+		 * Bearing and winding processor.
+		 *
+		 * The original bearing oscillator is retained.
+		 * The winding oscillator is generated alongside it.
+		 */
+
+		bearingNode = new AudioWorkletNode(
+			context,
+			"vf-distort",
+			{
+				numberOfInputs: 1,
+				numberOfOutputs: 1,
+				outputChannelCount: [channels],
+				channelCount: channels,
+				channelCountMode: "explicit",
+
+				processorOptions: {
+					sampleRate: soundOptions.sampleRate,
+
+					throttle: soundOptions.throttle,
+					poles: soundOptions.poles,
+
+					winding_volume_multiplier:
+					soundOptions.winding_volume_multiplier
+				}
+			}
+		);
+
+
+		gainNode = new GainNode(context);
+
+		recordNode = new AudioWorkletNode(
+			context,
+			"vf-record"
+		);
+
+
+		/*
+		 * Signal chain:
+		 *
+		 * Generator -> filter -> motor resonator
+		 *            -> bearing + winding -> gain
+		 *            -> recording/output
+		 */
+
+		inverterNode
+		.connect(smoothNode)
+		.connect(motorBodyNode)
+		.connect(bearingNode)
+		.connect(gainNode)
+		.connect(recordNode)
+		.connect(context.destination);
+
+
+		/*
+		 * Send the current sound settings to active worklets.
+		 */
+
+		updateWorkletControls();
+
+
+		/*
+		 * Receive generator telemetry.
+		 * No frequency handoff is needed for the winding:
+		 * it reads the same sineFreq as the bearing directly.
+		 */
+
+		inverterNode.port.onmessage = ({ data }) => {
+
+			soundData = data;
+		};
+
+
+		recordNode.port.onmessage = ({ data }) => {
+
+			if (!data?.[0]?.length) return;
+
+			const sampleLength = data[0][0].length;
+
+			let maxLength = 0;
+
+			for (const channel of data) {
+
+				maxLength = Math.max(
+					maxLength,
+					channel.length * sampleLength
+				);
+			}
+
+			const channelsData = data.map(channel => {
+
+				const result = new Float32Array(maxLength);
+				let position = 0;
+
+				for (const block of channel) {
+
+					result.set(block, position);
+					position += sampleLength;
+				}
+
+				return result;
+			});
+
+			const wav = audioBufferToWav(
+				soundOptions.sampleRate,
+				channelsData
+			);
+
+			const url = URL.createObjectURL(
+				new Blob([wav], { type: "audio/wav" })
+			);
+
+			if (typeof recordingSavedCallback === "function") {
+
+				recordingSavedCallback(url);
+
+			} else {
+
+				console.error("No recording callback has been set.");
+			}
+		};
+
+
+		gainNode.gain.setValueAtTime(
+			soundOptions.volume,
+			context.currentTime
+		);
+
+
+		/*
+		 * Simulator update callback.
+		 *
+		 * The inverter generator receives the pulse data.
+		 * Throttle and winding controls are separately sent
+		 * to the bearing/winding processor.
+		 */
+
+		return (data, deltaTime) => {
+
+			if (!data) return;
+
+			data.deltaTime = deltaTime;
+
+			updateLiveMotorSoundControls(data);
+
+			inverterNode.port.postMessage(data);
+		};
+
+	} catch (error) {
+
+		soundStarted = false;
+
+		inverterNode = null;
+		motorBodyNode = null;
+		bearingNode = null;
+		gainNode = null;
+		recordNode = null;
+
+		if (audioCtx === context) {
+			audioCtx = null;
+		}
+
+		if (context.state !== "closed") {
+			await context.close().catch(() => {});
+		}
+
+		throw error;
+	}
 }
 
+
+/* =========================================================
+ * STOP SOUND
+ * ========================================================= */
+
 function stopSound() {
-	if (audioCtx.state != "closed") audioCtx.close();
+
+	const context = audioCtx;
+
+	audioCtx = null;
+
+	if (context && context.state !== "closed") {
+		void context.close();
+	}
+
 	soundStarted = false;
+
+	inverterNode = null;
+	motorBodyNode = null;
+	bearingNode = null;
+	gainNode = null;
+	recordNode = null;
 }

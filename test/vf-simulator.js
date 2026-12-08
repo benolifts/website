@@ -1,6 +1,10 @@
 // Shared train V/F simulation runtime.
 // This module contains no editor controls or editor-specific DOM dependencies.
 
+
+
+
+
 import {
     setupDatabase,
     setTrain,
@@ -1152,6 +1156,7 @@ export function setThrottle(value) {
     throttle = clamp(value, -1, 1, 0);
     notifyControlState();
     if (pulsingHighlightCallback) pulsingHighlightCallback(lastSpeedKmh, throttle);
+    setSoundOptions({ throttle });
     return throttle;
 }
 
@@ -1209,6 +1214,15 @@ export function normaliseTrainConfig(rawTrain) {
     if (isDCResistor(train)) {
         delete train.motor_poles;
         delete train.resonance;
+        delete train.resonance_amount;
+        delete train.harmonic;
+        delete train.half_harmonic;
+        delete train.double_harmonic;
+        delete train.winding_volume_multiplier;
+
+
+
+
         delete train.peak_point;
         train.taper_off ??= 1;
     } else {
@@ -1217,9 +1231,22 @@ export function normaliseTrainConfig(rawTrain) {
         if (isAC(train)) {
             train.motor_poles ??= 4;
             train.resonance ??= 400;
+            train.resonance_amount ??= 10;
+            train.harmonic ??= 2.5;
+            train.half_harmonic ??= 0.2;
+            train.double_harmonic ??= 0.2;
+            train.winding_volume_multiplier ??= 0.2;
+
+
+
         } else {
             delete train.motor_poles;
             delete train.resonance;
+            delete train.resonance_amount;
+            delete train.harmonic;
+            delete train.half_harmonic;
+            delete train.double_harmonic;
+            delete train.winding_volume_multiplier;
         }
     }
 
@@ -2334,9 +2361,13 @@ export function getActiveResistorIndex(
 export function applyAudioMode(mode) {
     mode = normaliseAudioMode(mode);
     currentTrain.audio_mode = mode;
-    setSoundOptions({ sampleRate: 48000, singlePhase: mode === "48S" });
+    setSoundOptions({ sampleRate: 48000, singlePhase: mode === "48S", resonance: currentTrain.resonance ?? 0, resonance_amount: currentTrain.resonance_amount ?? 10, harmonic: currentTrain.harmonic ?? 2, half_harmonic: currentTrain.half_harmonic ?? 0.1, double_harmonic: currentTrain.double_harmonic ?? 0.1, poles: currentTrain.poles ?? 1, throttle: throttle ?? 0, winding_volume_multiplier: currentTrain.winding_volume_multiplier ?? 0.1});
     return mode;
 }
+
+
+
+
 
 export async function ensureSoundStarted(allowPaused = false) {
     if (soundStarted || !simulationEnabled || (simulationPaused && !allowPaused)) return;
@@ -2964,6 +2995,7 @@ export function VF_control_operate(throttlePosition, hillValue) {
     hill = clamp(requestedHill, 0, 2, 1);
     notifyControlState();
     if (pulsingHighlightCallback) pulsingHighlightCallback(lastSpeedKmh, throttle);
+
     return true;
 }
 

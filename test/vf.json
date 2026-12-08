@@ -7,7 +7,17 @@
 	"audio_mode": "48T",
 	"wheel_diameter": 0.9,
 	"motor_poles": 4,
-	"resonance": 400,
+	"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"gear_ratio_motor_side": 5,
 	"gear_ratio_wheel_side": 1,
 	"max_speed": 225,
@@ -156,7 +166,17 @@
 	"gear_ratio_motor_side": 3,
 	"gear_ratio_wheel_side": 1,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"traction": "AC_PWM",
 	"audio_mode": "48T",
 	"max_speed": 70,
@@ -447,7 +467,17 @@
 	"gear_ratio_motor_side": 5.8,
 	"gear_ratio_wheel_side": 1,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"traction": "AC_PWM",
 	"audio_mode": "48T",
 	"max_speed": 100,
@@ -509,7 +539,17 @@
 	"audio_mode": "48T",
 	"decel_cutoff": 0.3,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"pulsing": [
 		{
 			"mode": "ASYNC",
@@ -557,7 +597,17 @@
 	"audio_mode": "48T",
 	"decel_cutoff": 0.3,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"pulsing": [
 		{
 			"mode": "ASYNC",
@@ -605,7 +655,17 @@
 	"audio_mode": "48T",
 	"decel_cutoff": 0.3,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"pulsing": [
 		{
 			"mode": "ASYNC-SWEEP",
@@ -674,7 +734,17 @@
 	"audio_mode": "48T",
 	"decel_cutoff": 0.3,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"pulsing": [
 		{
 			"mode": "ASYNC-SWEEP",
@@ -734,7 +804,17 @@
 	"audio_mode": "48T",
 	"wheel_diameter": 0.84,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"gear_ratio_motor_side": 6,
 	"gear_ratio_wheel_side": 1,
 	"max_speed": 120,
@@ -796,7 +876,17 @@
 	"rolling_resistance": 0.3,
 	"decel_cutoff": 0.3,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"pulsing": [
 		{
 			"mode": "ASYNC",
@@ -926,7 +1016,17 @@
 	"peak_point": 50,
 	"decel_cutoff": 0.3,
 	"motor_poles": 4,
-"resonance": 400,
+"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"controls": {
 		"acceleration": 3.2,
 		"deceleration": 4.2,
@@ -964,7 +1064,17 @@
 	"gear_ratio_motor_side": 3,
 	"gear_ratio_wheel_side": 1,
 	"motor_poles": 4,
-	"resonance": 400,
+	"resonance": 500,
+
+        "resonance_amount": 10,
+
+        "harmonic": 2.5,
+
+        "half_harmonic": 0.2,
+
+    "double_harmonic": 0.2,
+    "winding_volume_multiplier": 0.05,
+
 	"traction": "AC_PWM",
 	"audio_mode": "48T",
 	"max_speed": 100,

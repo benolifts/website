@@ -668,8 +668,48 @@ function loadEditor(name, trainConfig, options = {}) {
             "Resonance",
             currentTrain,
             "resonance",
+            { step: 1, min: 0 }
+        );
+        addNumberSetting(
+            editor,
+            "Resonance amount",
+            currentTrain,
+            "resonance_amount",
             { step: 1, min: 1 }
         );
+        addNumberSetting(
+            editor,
+            "Harmonic",
+            currentTrain,
+            "harmonic",
+            { step: 0.1, min: 0 }
+        );
+        addNumberSetting(
+            editor,
+            "Half Harmonic",
+            currentTrain,
+            "half_harmonic",
+            { step: 0.1, min: 0 }
+        );
+        addNumberSetting(
+            editor,
+            "Double harmonic",
+            currentTrain,
+            "double_harmonic",
+            { step: 0.1, min: 0 }
+        );
+        addNumberSetting(
+            editor,
+            "Non-PWM sound volume",
+            currentTrain,
+            "winding_volume_multiplier",
+            { step: 0.1, min: 0, max:1 }
+        );
+
+
+
+
+
     }
 
     const motorRatio = createElement("input", {
@@ -4234,7 +4274,13 @@ document.getElementById("new").addEventListener("click", () => {
 
         wheel_diameter: 0.84,
         motor_poles: 4,
-        resonance: 400,
+        resonance: 500,
+        resonance_amount: 10,
+        harmonic: 2.5,
+        half_harmonic: 0.2,
+        double_harmonic: 0.2,
+        winding_volume_multiplier: 0.2,
+
         gear_ratio_motor_side: 6,
         gear_ratio_wheel_side: 1,
 
@@ -4308,6 +4354,13 @@ function prepareTrainForSave() {
     if (result.traction === "DC_RESISTOR") {
         delete result.motor_poles;
         delete result.resonance;
+        delete result.resonance_amount;
+        delete result.harmonic;
+        delete result.half_harmonic;
+        delete result.double_harmonic;
+        delete result.winding_volume_multiplier;
+
+
 
         delete result.peak_point;
 
@@ -4332,10 +4385,46 @@ function prepareTrainForSave() {
         }
 
         if (result.traction === "AC_PWM") {
-            result.resonance ??= 400;
+            result.resonance ??= 500;
+            result.resonance_amount ??= 10;
+            result.harmonic ??= 10;
+            result.half_harmonic ??= 0.2;
+            result.double_harmonic ??= 0.2;
+            result.winding_volume_multiplier ??= 0.2;
+
         } else {
             delete result.resonance;
+            delete result.resonance_amount;
+            delete result.harmonic;
+            delete result.half_harmonic;
+            delete result.double_harmonic;
+            delete result.winding_volume_multiplier;
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         result.controls = normalisePowerControls(
             result.controls,
